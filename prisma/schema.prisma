@@ -1,0 +1,609 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   Int                    @id @default(autoincrement())
+  username             String                 @unique
+  email                String                 @unique
+  password             String
+  isActive             Boolean                @default(true)
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  roleId               Int
+  customerId           Int?
+  lastLoginAt          DateTime?
+  AuditLogs            AuditLogs[]
+  BookingLogs          BookingLog[]
+  CancellationRequests CancellationRequests[]
+  employee             Employee?
+  Incidents            Incidents[]
+  Notifications        Notification[]
+  PaymentTransactions  PaymentTransactions[]
+  RepairRequests       RepairRequests[]
+  Customers            Customer?              @relation(fields: [customerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  role                 Role                   @relation(fields: [roleId], references: [id])
+
+  @@map("Users")
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  employees   Employee[]
+  permissions RolePermission[]
+  users       User[]
+
+  @@map("Roles")
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  name        String           @unique
+  module      String
+  description String?
+  roles       RolePermission[]
+
+  @@map("Permissions")
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  role         Role       @relation(fields: [roleId], references: [id])
+
+  @@id([roleId, permissionId])
+  @@map("RolePermissions")
+}
+
+model Branch {
+  id                                         Int        @id @default(autoincrement())
+  name                                       String
+  city                                       String
+  address                                    String
+  phone                                      String?
+  isActive                                   Boolean    @default(true)
+  createdAt                                  DateTime   @default(now())
+  Bookings_Bookings_pickupBranchIdToBranches Booking[]  @relation("Bookings_pickupBranchIdToBranches")
+  Bookings_Bookings_returnBranchIdToBranches Booking[]  @relation("Bookings_returnBranchIdToBranches")
+  employees                                  Employee[]
+  expenses                                   Expense[]
+  vehicles                                   Vehicle[]
+
+  @@map("Branches")
+}
+
+model Customer {
+  id                   Int       @id @default(autoincrement())
+  fullName             String
+  cnic                 String    @unique
+  email                String?
+  phone                String
+  address              String?
+  licenseNumber        String
+  licenseExpiry        DateTime
+  notes                String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  blacklistNote        String?
+  isBlacklisted        Boolean   @default(false)
+  verificationStatus   String    @default("Pending") @db.NVarChar(20)
+  verifiedAt           DateTime?
+  verifiedByEmployeeId Int?
+  dateOfBirth          DateTime? @db.Date
+  licenseImageUrl      String?
+  identityImageUrl     String?
+  bookings             Booking[]
+  Employees            Employee? @relation(fields: [verifiedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Customers_verifiedBy_fkey")
+  Users                User[]
+
+  @@map("Customers")
+}
+
+model Vehicle {
+  id                         Int                 @id @default(autoincrement())
+  registrationNumber         String              @unique
+  make                       String
+  model                      String
+  year                       Int
+  color                      String
+  category                   String
+  dailyRate                  Decimal             @db.Decimal(10, 2)
+  status                     String              @default("Available")
+  imageUrl                   String?
+  notes                      String?
+  branchId                   Int
+  createdAt                  DateTime            @default(now())
+  updatedAt                  DateTime            @updatedAt
+  fuelType                   String?             @default("Petrol")
+  insuranceExpiry            DateTime?
+  registrationExpiry         DateTime?
+  currentOdometer            Int?
+  fitnessStatus              String              @default("PendingInspection") @db.NVarChar(20)
+  fitnessClearedAt           DateTime?
+  fitnessClearedByEmployeeId Int?
+  version                    BigInt              @default(1)
+  bookings                   Booking[]
+  Inspections                Inspections[]
+  maintenanceRecords         MaintenanceRecord[]
+  RepairRequests             RepairRequests[]
+  branch                     Branch              @relation(fields: [branchId], references: [id])
+  Employees                  Employee?           @relation(fields: [fitnessClearedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Vehicles_fitnessClearedBy_fkey")
+  WorkOrders                 WorkOrders[]
+
+  @@map("Vehicles")
+}
+
+model Employee {
+  id                                                                       Int                    @id @default(autoincrement())
+  fullName                                                                 String
+  cnic                                                                     String                 @unique
+  email                                                                    String?
+  phone                                                                    String
+  hireDate                                                                 DateTime
+  isActive                                                                 Boolean                @default(true)
+  roleId                                                                   Int
+  branchId                                                                 Int
+  userId                                                                   Int                    @unique
+  createdAt                                                                DateTime               @default(now())
+  employeeType                                                             String?                @db.NVarChar(20)
+  Bookings_Bookings_approvedByEmployeeIdToEmployees                        Booking[]              @relation("Bookings_approvedByEmployeeIdToEmployees")
+  Bookings_Bookings_cancelledByEmployeeIdToEmployees                       Booking[]              @relation("Bookings_cancelledByEmployeeIdToEmployees")
+  Bookings_Bookings_checkoutByEmployeeIdToEmployees                        Booking[]              @relation("Bookings_checkoutByEmployeeIdToEmployees")
+  processedBookings                                                        Booking[]              @relation("ProcessedBy")
+  Bookings_Bookings_returnAuthorizedByEmployeeIdToEmployees                Booking[]              @relation("Bookings_returnAuthorizedByEmployeeIdToEmployees")
+  CancellationRequests                                                     CancellationRequests[]
+  Customers                                                                Customer[]
+  DriverAssignments_DriverAssignments_assignedByEmployeeIdToEmployees      DriverAssignments[]    @relation("DriverAssignments_assignedByEmployeeIdToEmployees")
+  DriverAssignments_DriverAssignments_driverEmployeeIdToEmployees          DriverAssignments[]    @relation("DriverAssignments_driverEmployeeIdToEmployees")
+  DriverProfiles                                                           DriverProfiles?
+  DriverUnavailability_DriverUnavailability_decidedByEmployeeIdToEmployees DriverUnavailability[] @relation("DriverUnavailability_decidedByEmployeeIdToEmployees")
+  DriverUnavailability                                                     DriverUnavailability[]
+  branch                                                                   Branch                 @relation(fields: [branchId], references: [id], onUpdate: NoAction)
+  role                                                                     Role                   @relation(fields: [roleId], references: [id], onUpdate: NoAction)
+  user                                                                     User                   @relation(fields: [userId], references: [id], onUpdate: NoAction)
+  recordedExpenses                                                         Expense[]
+  Inspections                                                              Inspections[]
+  MaintenanceRecords                                                       MaintenanceRecord[]
+  receivedPayments                                                         Payment[]              @relation("ReceivedBy")
+  PaymentTransactions                                                      PaymentTransactions[]
+  PolicySettings                                                           PolicySettings[]
+  RepairRequests                                                           RepairRequests[]
+  Returns_Returns_approvedByEmployeeIdToEmployees                          Return[]               @relation("Returns_approvedByEmployeeIdToEmployees")
+  processedReturns                                                         Return[]               @relation("ReturnProcessedBy")
+  Vehicles                                                                 Vehicle[]
+  WorkOrders                                                               WorkOrders[]
+
+  @@map("Employees")
+}
+
+model Booking {
+  id                                                         Int                    @id @default(autoincrement())
+  bookingCode                                                String                 @unique
+  customerId                                                 Int
+  vehicleId                                                  Int
+  startDate                                                  DateTime
+  endDate                                                    DateTime
+  totalDays                                                  Int
+  totalAmount                                                Decimal                @db.Decimal(10, 2)
+  status                                                     String                 @default("Unconfirmed")
+  notes                                                      String?
+  processedById                                              Int?
+  createdAt                                                  DateTime               @default(now())
+  updatedAt                                                  DateTime               @updatedAt
+  depositReturned                                            Boolean                @default(false)
+  securityDeposit                                            Decimal?               @db.Decimal(10, 2)
+  rentalMode                                                 String?                @db.NVarChar(20)
+  approvedAt                                                 DateTime?
+  approvedByEmployeeId                                       Int?
+  cancelledAt                                                DateTime?
+  cancelledByEmployeeId                                      Int?
+  pickupBranchId                                             Int?
+  returnBranchId                                             Int?
+  checkoutAt                                                 DateTime?
+  checkoutByEmployeeId                                       Int?
+  returnAuthorizedAt                                         DateTime?
+  returnAuthorizedByEmployeeId                               Int?
+  lateFeeRateSnapshot                                        Decimal?               @db.Decimal(6, 4)
+  advancePaymentRateSnapshot                                 Decimal?               @db.Decimal(6, 4)
+  depositRateSnapshot                                        Decimal?               @db.Decimal(6, 4)
+  cancellationFreeHoursSnapshot                              Int?
+  lateCancellationRateSnapshot                               Decimal?               @db.Decimal(6, 4)
+  driverSurchargePerDaySnapshot                              Decimal?               @db.Decimal(10, 2)
+  currencySnapshot                                           String?                @db.Char(3)
+  version                                                    BigInt                 @default(1)
+  resolutionRequiredAt                                       DateTime?
+  resolutionReason                                           String?                @db.NVarChar(500)
+  activityLogs                                               BookingLog[]
+  Employees_Bookings_approvedByEmployeeIdToEmployees         Employee?              @relation("Bookings_approvedByEmployeeIdToEmployees", fields: [approvedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_approvedBy_fkey")
+  Employees_Bookings_cancelledByEmployeeIdToEmployees        Employee?              @relation("Bookings_cancelledByEmployeeIdToEmployees", fields: [cancelledByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_cancelledBy_fkey")
+  Employees_Bookings_checkoutByEmployeeIdToEmployees         Employee?              @relation("Bookings_checkoutByEmployeeIdToEmployees", fields: [checkoutByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_checkoutBy_fkey")
+  customer                                                   Customer               @relation(fields: [customerId], references: [id])
+  Branches_Bookings_pickupBranchIdToBranches                 Branch?                @relation("Bookings_pickupBranchIdToBranches", fields: [pickupBranchId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_pickupBranch_fkey")
+  processedBy                                                Employee?              @relation("ProcessedBy", fields: [processedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Employees_Bookings_returnAuthorizedByEmployeeIdToEmployees Employee?              @relation("Bookings_returnAuthorizedByEmployeeIdToEmployees", fields: [returnAuthorizedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_returnAuthorizedBy_fkey")
+  Branches_Bookings_returnBranchIdToBranches                 Branch?                @relation("Bookings_returnBranchIdToBranches", fields: [returnBranchId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Bookings_returnBranch_fkey")
+  vehicle                                                    Vehicle                @relation(fields: [vehicleId], references: [id], onUpdate: NoAction)
+  CancellationRequests                                       CancellationRequests[]
+  DriverAssignments                                          DriverAssignments[]
+  Feedback                                                   Feedback?
+  Incidents                                                  Incidents[]
+  Inspections                                                Inspections[]
+  Notifications                                              Notification[]
+  payment                                                    Payment?
+  RepairRequests                                             RepairRequests[]
+  returnRecord                                               Return?
+
+  @@index([vehicleId, status, startDate, endDate], map: "Bookings_schedule_idx")
+  @@map("Bookings")
+}
+
+model Return {
+  id                                                Int       @id @default(autoincrement())
+  bookingId                                         Int       @unique
+  actualReturnDate                                  DateTime
+  lateDays                                          Int       @default(0)
+  lateFee                                           Decimal   @default(0) @db.Decimal(10, 2)
+  vehicleCondition                                  String
+  notes                                             String?
+  processedById                                     Int
+  createdAt                                         DateTime  @default(now())
+  damageCharge                                      Decimal?  @default(0) @db.Decimal(10, 2)
+  fuelLevelIn                                       String?
+  fuelLevelOut                                      String?   @default("Full")
+  odometerIn                                        Int?
+  odometerOut                                       Int?
+  returnStatus                                      String?   @db.NVarChar(20)
+  approvedAt                                        DateTime?
+  approvedByEmployeeId                              Int?
+  Employees_Returns_approvedByEmployeeIdToEmployees Employee? @relation("Returns_approvedByEmployeeIdToEmployees", fields: [approvedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Returns_approvedBy_fkey")
+  booking                                           Booking   @relation(fields: [bookingId], references: [id], onUpdate: NoAction)
+  processedBy                                       Employee  @relation("ReturnProcessedBy", fields: [processedById], references: [id], onUpdate: NoAction)
+
+  @@map("Returns")
+}
+
+model Payment {
+  id                  Int                   @id @default(autoincrement())
+  bookingId           Int                   @unique
+  amountPaid          Decimal               @db.Decimal(10, 2)
+  paymentMethod       String
+  status              String                @default("Unpaid")
+  paymentDate         DateTime?
+  receivedById        Int?
+  createdAt           DateTime              @default(now())
+  amountDue           Decimal?              @db.Decimal(10, 2)
+  refundedAmount      Decimal               @default(0) @db.Decimal(10, 2)
+  reconciledAt        DateTime?
+  booking             Booking               @relation(fields: [bookingId], references: [id], onUpdate: NoAction)
+  receivedBy          Employee?             @relation("ReceivedBy", fields: [receivedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  PaymentTransactions PaymentTransactions[]
+
+  @@map("Payments")
+}
+
+model MaintenanceRecord {
+  id                  Int         @id @default(autoincrement())
+  vehicleId           Int
+  maintenanceType     String
+  scheduledDate       DateTime
+  completedDate       DateTime?
+  cost                Decimal?    @db.Decimal(10, 2)
+  notes               String?
+  status              String      @default("Scheduled")
+  createdAt           DateTime    @default(now())
+  workOrderId         Int?
+  odometer            Int?
+  fitnessResult       String?     @db.NVarChar(20)
+  clearedByEmployeeId Int?
+  nextServiceDate     DateTime?
+  nextServiceOdometer Int?
+  Employees           Employee?   @relation(fields: [clearedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "MaintenanceRecords_clearedBy_fkey")
+  vehicle             Vehicle     @relation(fields: [vehicleId], references: [id])
+  WorkOrders          WorkOrders? @relation(fields: [workOrderId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "MaintenanceRecords_workOrder_fkey")
+
+  @@map("MaintenanceRecords")
+}
+
+model Expense {
+  id           Int      @id @default(autoincrement())
+  expenseType  String
+  description  String?
+  amount       Decimal  @db.Decimal(10, 2)
+  expenseDate  DateTime
+  branchId     Int
+  recordedById Int
+  createdAt    DateTime @default(now())
+  branch       Branch   @relation(fields: [branchId], references: [id], onUpdate: NoAction)
+  recordedBy   Employee @relation(fields: [recordedById], references: [id], onUpdate: NoAction)
+
+  @@map("Expenses")
+}
+
+model Notification {
+  id               Int       @id @default(autoincrement())
+  title            String
+  message          String
+  type             String
+  isRead           Boolean   @default(false)
+  link             String?
+  createdAt        DateTime  @default(now())
+  userId           Int?
+  bookingId        Int?
+  eventDate        DateTime? @db.Date
+  deduplicationKey String?   @db.NVarChar(200)
+  Bookings         Booking?  @relation(fields: [bookingId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Notifications_booking_fkey")
+  Users            User?     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Notifications_user_fkey")
+
+  @@index([userId, isRead, createdAt], map: "Notifications_user_read_idx")
+  @@map("Notifications")
+}
+
+model BookingLog {
+  id        Int      @id @default(autoincrement())
+  bookingId Int
+  action    String
+  detail    String?
+  userId    Int?
+  createdAt DateTime @default(now())
+  booking   Booking  @relation(fields: [bookingId], references: [id], onUpdate: NoAction)
+  Users     User?    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "BookingLogs_user_fkey")
+
+  @@map("BookingLogs")
+}
+
+model AuditLogs {
+  id         BigInt   @id @default(autoincrement())
+  userId     Int?
+  action     String   @db.NVarChar(100)
+  entityType String   @db.NVarChar(100)
+  entityId   String?  @db.NVarChar(100)
+  detail     String?  @db.NVarChar(2000)
+  ipAddress  String?  @db.NVarChar(64)
+  createdAt  DateTime @default(dbgenerated("sysutcdatetime()"))
+  Users      User?    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "AuditLogs_user_fkey")
+
+  @@index([entityType, entityId, createdAt], map: "AuditLogs_entity_idx")
+}
+
+model CancellationRequests {
+  id                   Int       @id @default(autoincrement())
+  bookingId            Int
+  requestedByUserId    Int
+  reason               String
+  status               String    @default("Pending") @db.NVarChar(20)
+  decisionByEmployeeId Int?
+  decisionAt           DateTime?
+  createdAt            DateTime  @default(dbgenerated("sysutcdatetime()"))
+  Bookings             Booking   @relation(fields: [bookingId], references: [id], onUpdate: NoAction, map: "CancellationRequests_booking_fkey")
+  Employees            Employee? @relation(fields: [decisionByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "CancellationRequests_decisionBy_fkey")
+  Users                User      @relation(fields: [requestedByUserId], references: [id], onUpdate: NoAction, map: "CancellationRequests_user_fkey")
+}
+
+model DriverAssignments {
+  id                                                          Int         @id @default(autoincrement())
+  bookingId                                                   Int
+  driverEmployeeId                                            Int
+  assignedByEmployeeId                                        Int
+  plannedStart                                                DateTime
+  plannedEnd                                                  DateTime
+  acceptedAt                                                  DateTime?
+  actualStart                                                 DateTime?
+  actualEnd                                                   DateTime?
+  status                                                      String      @db.NVarChar(20)
+  rejectionReason                                             String?
+  startMileage                                                Int?
+  endMileage                                                  Int?
+  createdAt                                                   DateTime    @default(dbgenerated("sysutcdatetime()"))
+  updatedAt                                                   DateTime    @default(dbgenerated("sysutcdatetime()"))
+  version                                                     BigInt      @default(1)
+  Employees_DriverAssignments_assignedByEmployeeIdToEmployees Employee    @relation("DriverAssignments_assignedByEmployeeIdToEmployees", fields: [assignedByEmployeeId], references: [id], onUpdate: NoAction, map: "DriverAssignments_assignedBy_fkey")
+  Bookings                                                    Booking     @relation(fields: [bookingId], references: [id], onUpdate: NoAction, map: "DriverAssignments_booking_fkey")
+  Employees_DriverAssignments_driverEmployeeIdToEmployees     Employee    @relation("DriverAssignments_driverEmployeeIdToEmployees", fields: [driverEmployeeId], references: [id], onUpdate: NoAction, map: "DriverAssignments_driver_fkey")
+  Feedback                                                    Feedback[]
+  Incidents                                                   Incidents[]
+
+  @@index([driverEmployeeId, status, plannedStart, plannedEnd], map: "DriverAssignments_schedule_idx")
+}
+
+model DriverProfiles {
+  employeeId            Int      @id
+  licenseNumber         String   @db.NVarChar(50)
+  licenseExpiry         DateTime @db.Date
+  availabilityStatus    String   @default("Available", map: "DriverProfiles_availability_df") @db.NVarChar(20)
+  emergencyContactName  String?  @db.NVarChar(150)
+  emergencyContactPhone String?  @db.NVarChar(30)
+  Employees             Employee @relation(fields: [employeeId], references: [id], onUpdate: NoAction, map: "DriverProfiles_employee_fkey")
+}
+
+model DriverUnavailability {
+  id                                                            Int       @id @default(autoincrement())
+  driverEmployeeId                                              Int
+  startAt                                                       DateTime
+  endAt                                                         DateTime
+  type                                                          String    @db.NVarChar(20)
+  reason                                                        String?
+  status                                                        String    @default("Requested") @db.NVarChar(20)
+  requestedAt                                                   DateTime  @default(dbgenerated("sysutcdatetime()"))
+  decidedByEmployeeId                                           Int?
+  decidedAt                                                     DateTime?
+  Employees_DriverUnavailability_decidedByEmployeeIdToEmployees Employee? @relation("DriverUnavailability_decidedByEmployeeIdToEmployees", fields: [decidedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "DriverUnavailability_decidedBy_fkey")
+  Employees                                                     Employee  @relation(fields: [driverEmployeeId], references: [id], onUpdate: NoAction, map: "DriverUnavailability_driver_fkey")
+
+  @@index([driverEmployeeId, status, startAt, endAt], map: "DriverUnavailability_schedule_idx")
+}
+
+model Feedback {
+  id                 Int                @id @default(autoincrement())
+  bookingId          Int                @unique(map: "Feedback_booking_key")
+  driverAssignmentId Int?
+  vehicleRating      Int                @db.TinyInt
+  driverRating       Int?               @db.TinyInt
+  comment            String?            @db.NVarChar(2000)
+  moderationStatus   String             @default("Pending", map: "Feedback_moderation_df") @db.NVarChar(20)
+  createdAt          DateTime           @default(dbgenerated("sysutcdatetime()"))
+  updatedAt          DateTime           @default(dbgenerated("sysutcdatetime()"))
+  DriverAssignments  DriverAssignments? @relation(fields: [driverAssignmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Feedback_assignment_fkey")
+  Bookings           Booking            @relation(fields: [bookingId], references: [id], onUpdate: NoAction, map: "Feedback_booking_fkey")
+}
+
+model Incidents {
+  id                 Int                @id @default(autoincrement())
+  bookingId          Int
+  reportedByUserId   Int
+  driverAssignmentId Int?
+  type               String             @db.NVarChar(50)
+  description        String             @db.NVarChar(2000)
+  occurredAt         DateTime
+  location           String?            @db.NVarChar(500)
+  severity           String             @db.NVarChar(20)
+  status             String             @default("Open") @db.NVarChar(20)
+  resolution         String?            @db.NVarChar(2000)
+  createdAt          DateTime           @default(dbgenerated("sysutcdatetime()"))
+  updatedAt          DateTime           @default(dbgenerated("sysutcdatetime()"))
+  DriverAssignments  DriverAssignments? @relation(fields: [driverAssignmentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Incidents_assignment_fkey")
+  Bookings           Booking            @relation(fields: [bookingId], references: [id], onUpdate: NoAction, map: "Incidents_booking_fkey")
+  Users              User               @relation(fields: [reportedByUserId], references: [id], onUpdate: NoAction, map: "Incidents_reportedBy_fkey")
+  RepairRequests     RepairRequests[]
+}
+
+model Inspections {
+  id                  Int         @id @default(autoincrement())
+  vehicleId           Int
+  bookingId           Int?
+  workOrderId         Int?
+  inspectionType      String      @db.NVarChar(30)
+  inspectorEmployeeId Int
+  odometer            Int?
+  fuelLevel           String?     @db.NVarChar(20)
+  conditionResult     String      @db.NVarChar(20)
+  notes               String?     @db.NVarChar(2000)
+  inspectedAt         DateTime    @default(dbgenerated("sysutcdatetime()"))
+  Bookings            Booking?    @relation(fields: [bookingId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Inspections_booking_fkey")
+  Employees           Employee    @relation(fields: [inspectorEmployeeId], references: [id], onUpdate: NoAction, map: "Inspections_inspector_fkey")
+  Vehicles            Vehicle     @relation(fields: [vehicleId], references: [id], onUpdate: NoAction, map: "Inspections_vehicle_fkey")
+  WorkOrders          WorkOrders? @relation(fields: [workOrderId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "Inspections_workOrder_fkey")
+}
+
+model Parts {
+  id                   Int              @id @default(autoincrement())
+  sku                  String           @unique @db.NVarChar(50)
+  name                 String           @db.NVarChar(200)
+  unit                 String           @db.NVarChar(30)
+  currentReferenceCost Decimal?         @db.Decimal(10, 2)
+  isActive             Boolean          @default(true, map: "Parts_active_df")
+  WorkOrderParts       WorkOrderParts[]
+}
+
+model PaymentTransactions {
+  id                        BigInt                @id @default(autoincrement())
+  paymentId                 Int
+  parentTransactionId       BigInt?
+  type                      String                @db.NVarChar(30)
+  amount                    Decimal               @db.Decimal(10, 2)
+  method                    String?               @db.NVarChar(30)
+  externalReference         String?               @db.NVarChar(200)
+  evidenceUrl               String?
+  status                    String                @default("Submitted") @db.NVarChar(20)
+  submittedByUserId         Int?
+  verifiedByEmployeeId      Int?
+  verifiedAt                DateTime?
+  createdAt                 DateTime              @default(dbgenerated("sysutcdatetime()"))
+  receiptNumber             String?               @db.NVarChar(50)
+  idempotencyKey            String                @unique(map: "PaymentTransactions_idempotency_unique") @db.NVarChar(100)
+  PaymentTransactions       PaymentTransactions?  @relation("PaymentTransactionsToPaymentTransactions", fields: [parentTransactionId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "PaymentTransactions_parent_fkey")
+  other_PaymentTransactions PaymentTransactions[] @relation("PaymentTransactionsToPaymentTransactions")
+  Payments                  Payment               @relation(fields: [paymentId], references: [id], onUpdate: NoAction, map: "PaymentTransactions_payment_fkey")
+  Users                     User?                 @relation(fields: [submittedByUserId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "PaymentTransactions_submittedBy_fkey")
+  Employees                 Employee?             @relation(fields: [verifiedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "PaymentTransactions_verifiedBy_fkey")
+}
+
+model PolicySettings {
+  id                  Int       @id @default(autoincrement())
+  key                 String    @unique @db.NVarChar(100)
+  decimalValue        Decimal?  @db.Decimal(18, 4)
+  stringValue         String?   @db.NVarChar(500)
+  description         String?   @db.NVarChar(500)
+  updatedByEmployeeId Int?
+  createdAt           DateTime  @default(dbgenerated("sysutcdatetime()"))
+  updatedAt           DateTime  @default(dbgenerated("sysutcdatetime()"))
+  Employees           Employee? @relation(fields: [updatedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "PolicySettings_updatedBy_fkey")
+}
+
+model RepairRequests {
+  id                  Int          @id @default(autoincrement())
+  vehicleId           Int
+  bookingId           Int?
+  incidentId          Int?
+  reportedByUserId    Int
+  description         String       @db.NVarChar(2000)
+  priority            String       @db.NVarChar(20)
+  status              String       @default("Open") @db.NVarChar(20)
+  triagedByEmployeeId Int?
+  createdAt           DateTime     @default(dbgenerated("sysutcdatetime()"))
+  updatedAt           DateTime     @default(dbgenerated("sysutcdatetime()"))
+  Bookings            Booking?     @relation(fields: [bookingId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "RepairRequests_booking_fkey")
+  Incidents           Incidents?   @relation(fields: [incidentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "RepairRequests_incident_fkey")
+  Users               User         @relation(fields: [reportedByUserId], references: [id], onUpdate: NoAction, map: "RepairRequests_reportedBy_fkey")
+  Employees           Employee?    @relation(fields: [triagedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "RepairRequests_triagedBy_fkey")
+  Vehicles            Vehicle      @relation(fields: [vehicleId], references: [id], onUpdate: NoAction, map: "RepairRequests_vehicle_fkey")
+  WorkOrders          WorkOrders[]
+}
+
+model ServiceProviders {
+  id              Int          @id @default(autoincrement())
+  name            String       @db.NVarChar(200)
+  phone           String?      @db.NVarChar(30)
+  email           String?      @db.NVarChar(200)
+  address         String?      @db.NVarChar(500)
+  referenceNumber String?      @db.NVarChar(100)
+  isActive        Boolean      @default(true, map: "ServiceProviders_active_df")
+  WorkOrders      WorkOrders[]
+}
+
+model WorkOrderParts {
+  workOrderId      Int
+  partId           Int
+  quantityUsed     Decimal    @db.Decimal(10, 2)
+  unitCostSnapshot Decimal    @db.Decimal(10, 2)
+  Parts            Parts      @relation(fields: [partId], references: [id], onUpdate: NoAction, map: "WorkOrderParts_part_fkey")
+  WorkOrders       WorkOrders @relation(fields: [workOrderId], references: [id], onUpdate: NoAction, map: "WorkOrderParts_workOrder_fkey")
+
+  @@id([workOrderId, partId])
+}
+
+model WorkOrders {
+  id                            Int                 @id @default(autoincrement())
+  vehicleId                     Int
+  repairRequestId               Int?
+  providerId                    Int?
+  assignedMaintenanceEmployeeId Int
+  scheduledStart                DateTime
+  scheduledEnd                  DateTime
+  actualStart                   DateTime?
+  actualEnd                     DateTime?
+  status                        String              @default("Draft") @db.NVarChar(30)
+  diagnosis                     String?             @db.NVarChar(2000)
+  laborCost                     Decimal             @default(0, map: "WorkOrders_labor_df") @db.Decimal(10, 2)
+  fitnessDecision               String?             @db.NVarChar(20)
+  version                       BigInt              @default(1)
+  createdAt                     DateTime            @default(dbgenerated("sysutcdatetime()"))
+  updatedAt                     DateTime            @default(dbgenerated("sysutcdatetime()"))
+  Inspections                   Inspections[]
+  MaintenanceRecords            MaintenanceRecord[]
+  WorkOrderParts                WorkOrderParts[]
+  Employees                     Employee            @relation(fields: [assignedMaintenanceEmployeeId], references: [id], onUpdate: NoAction, map: "WorkOrders_assignedMaintenance_fkey")
+  ServiceProviders              ServiceProviders?   @relation(fields: [providerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WorkOrders_provider_fkey")
+  RepairRequests                RepairRequests?     @relation(fields: [repairRequestId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WorkOrders_repairRequest_fkey")
+  Vehicles                      Vehicle             @relation(fields: [vehicleId], references: [id], onUpdate: NoAction, map: "WorkOrders_vehicle_fkey")
+
+  @@index([vehicleId, status, scheduledStart, scheduledEnd], map: "WorkOrders_schedule_idx")
+}

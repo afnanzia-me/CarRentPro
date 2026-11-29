@@ -1,0 +1,29 @@
+# Local secrets and database overrides
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Generated/runtime output
+.next/
+node_modules/
+*.log
+*.tsbuildinfo
+test-output/
+
+# Database backups, exports, and local audit artifacts
+*.bak
+*.bkp
+*.backup
+*.bcp
+CarRentalDB_Original_schemadiagram.metadata.txt
+
+# Bundled/imported archives; extracted source assets remain tracked
+*.zip
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

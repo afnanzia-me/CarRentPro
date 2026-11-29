@@ -1,0 +1,1 @@
+import MaintenancePortal from '@/components/maintenance/MaintenancePortal';import MaintenanceDashboard from '@/components/maintenance/MaintenanceDashboard';export default function Page({params}:{params:{section?:string[]}}){return !params.section||params.section[0]==='dashboard'?<MaintenanceDashboard/>:<MaintenancePortal/>}

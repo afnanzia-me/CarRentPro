@@ -1,0 +1,1 @@
+All 18 WebP assets are AI-generated representative vehicle images for the fictional demonstration fleet; exact trim and regional model details are not guaranteed. ID 18 is a crop from a generated collage. These are not actual vehicle photographs.
