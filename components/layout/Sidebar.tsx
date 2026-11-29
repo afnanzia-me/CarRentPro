@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
 import { cn, getInitials } from '@/lib/utils'
+import { isActiveNavigation } from '@/lib/navigation'
 import {
   LayoutDashboard, Car, Wrench, CalendarCheck, RotateCcw,
   CreditCard, Receipt, Users, UserCog, Shield, FileText,
@@ -40,6 +41,7 @@ export function Sidebar() {
   const role=(session?.user as any)?.role
   const roleItems=role==='Customer'?[{section:'CUSTOMER',items:[{href:'/customer',label:'Dashboard',icon:LayoutDashboard},{href:'/customer/vehicles',label:'Browse Vehicles',icon:Car},{href:'/customer/bookings/new',label:'New Booking',icon:CalendarCheck},{href:'/customer/bookings',label:'My Bookings',icon:History},{href:'/customer/rentals',label:'Rentals',icon:RotateCcw},{href:'/customer/payments',label:'Payments & Receipts',icon:CreditCard},{href:'/customer/feedback',label:'Feedback',icon:FileText},{href:'/customer/profile',label:'Profile',icon:UserCircle},{href:'/customer/notifications',label:'Notifications',icon:Bell}]}]:role==='Driver'?[{section:'DRIVER',items:[{href:'/driver',label:'Dashboard',icon:LayoutDashboard},{href:'/driver/assignments',label:'Assignments',icon:CalendarCheck},{href:'/driver/schedule',label:'Schedule',icon:History},{href:'/driver/history',label:'Trip History',icon:RotateCcw},{href:'/driver/incidents',label:'Incidents & Faults',icon:Wrench},{href:'/driver/profile',label:'Profile & Leave',icon:UserCircle},{href:'/driver/notifications',label:'Notifications',icon:Bell}]}]:role==='Maintenance'?[{section:'MAINTENANCE',items:[{href:'/maintenance/dashboard',label:'Dashboard',icon:LayoutDashboard},{href:'/maintenance/vehicles',label:'Vehicle Condition',icon:Car},{href:'/maintenance/requests',label:'Repair Requests',icon:Wrench},{href:'/maintenance/work-orders',label:'Work Orders',icon:CalendarCheck},{href:'/maintenance/inspections',label:'Inspections',icon:UserCheck},{href:'/maintenance/providers',label:'Service Providers',icon:Building2},{href:'/maintenance/parts',label:'Parts & Usage',icon:Settings},{href:'/maintenance/history',label:'Service History',icon:History},{href:'/maintenance/profile',label:'Profile',icon:UserCircle},{href:'/maintenance/notifications',label:'Notifications',icon:Bell}]}]:navItems
 
+  const hrefs=roleItems.flatMap(group=>group.items.map(item=>item.href))
   return (
     <aside className="fixed top-0 left-0 h-full w-[240px] bg-slate-800 hidden md:flex flex-col z-50 overflow-y-auto">
       {/* Logo */}
@@ -59,7 +61,7 @@ export function Sidebar() {
           <div key={section}>
             <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest px-2 mb-1">{section}</p>
             {items.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href || (href !== '/dashboard' && pathname.startsWith(href))
+              const active = isActiveNavigation(pathname, href, hrefs)
               return (
                 <Link key={href} href={href}
                   className={cn('flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all mb-0.5',

@@ -30,7 +30,7 @@ export function StatusBadge({ status }: { status: string }) {
   const labels:Record<string,string>={OutOfOrder:'Out of Order',OutOfService:'Out of Service',UnderMaintenance:'Maintenance',MaintenanceHold:'Maintenance Hold',PendingInspection:'Pending Inspection',ReadyForCheckout:'Ready for Checkout',ReturnPending:'Return Pending',DriverPending:'Driver Pending',SelfDrive:'Self-drive',WithDriver:'With Driver',InProgress:'In Progress',PartiallyRefunded:'Partially Refunded'}
   const label = labels[status]||status
   return (
-    <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${configs[status] || 'bg-gray-100 text-gray-600'}`}>
+    <span className={`inline-flex shrink-0 self-start items-center whitespace-nowrap text-xs leading-none px-2.5 py-1 rounded-full font-semibold ${configs[status] || 'bg-gray-100 text-gray-600'}`}>
       {label}
     </span>
   )

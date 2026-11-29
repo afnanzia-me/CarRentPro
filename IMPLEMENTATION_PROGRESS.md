@@ -143,3 +143,10 @@ Completed: all existing Admin endpoints were exercised with authorized and restr
 - Final active checks: role page/auth/logout smoke passed 30/30; authenticated Chrome responsive acceptance passed 24/24 for all roles at 1440x900, 1280x800, 768x1024 and 390x844 with no overflow/application error. Sixteen authenticated PNGs are under `test-output/browser`.
 - TypeScript and production build pass. `.env` targets active `CarRentalDB`, no `.env.local` exists, test port 3002 is stopped, and localhost:3000 responds on the normal Windows identity.
 - Vehicle imagery is deliberately fallback-only: inaccurate legacy remote images are no longer rendered, and no model-specific photograph was accepted without verifiable reusable licensing. The source decision is recorded in `public/vehicles/SOURCES.md`.
+
+## Final catalogue and integrity corrections (2026-11-29)
+
+- Customer catalogue now displays all 18 non-retired fleet records with truthful physical/fitness indicators while server-side booking remains restricted to Fit, non-retired/non-out-of-service vehicles with no booking or maintenance overlap. Active read-only distribution: physical Available 15/Rented 3; fitness Fit 3/PendingInspection 15; customer-visible 18; currently booking-eligible 3.
+- Added combined category, branch, price, pickup/return availability and sorting filters, reset/result/empty states, and canonical policy-based estimated base rental, driver surcharge, rental charges, refundable deposit and pre-checkout amount. Internal portal pages now use `PageHeader`; welcome copy remains dashboard-only.
+- Navigation uses exact dashboard plus segment-aware longest matching; compact badges no longer stretch at desktop/mobile widths.
+- Verification: active DB audit passed; navigation assertions 3/3; authenticated browser acceptance 11/11 with zero HTTP/runtime errors; isolated `CarRentalDB_Phase1_Test` workflow/concurrency/finance suite 31/31 with cleanup; TypeScript and production build passed. Expected Next.js dynamic-route prerender diagnostics remain non-fatal. Screenshots: `test-output/final-corrections`.

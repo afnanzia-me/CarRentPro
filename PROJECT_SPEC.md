@@ -1,6 +1,6 @@
 # CarRentPro Four-Module Implementation Specification
 
-Status: proposed; no migrations or application changes applied.  
+Status: implemented four-module baseline; Phase 1 and subsequent verified migrations are deployed. Sections below remain the governing design specification, while dated deployment/test evidence is maintained in `IMPLEMENTATION_PROGRESS.md`.
 Target: existing Next.js 14 + React + TypeScript + Prisma + SQL Server application using `CarRentalDB`.  
 UI rule: extend one shared UI layer: dashboard shell, typography/color/spacing tokens, KPI cards, data tables, filter/search bars, forms, dialogs, badges, toasts, pagination, and standard loading-skeleton, empty, error, unauthorized, and offline states. Preserve the existing mobile/tablet/desktop breakpoints and responsive table/form behavior. Role-specific sidebars and landing dashboards compose these shared components; do not fork layouts or create a second design system.
 

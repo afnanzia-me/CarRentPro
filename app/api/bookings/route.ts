@@ -44,8 +44,11 @@ export async function POST(req: Request) {
       await tx.$queryRaw`EXEC sp_getapplock @Resource=${`Vehicle:${body.vehicleId}`}, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=5000`
       const vehicle = await tx.vehicle.findUnique({ where: { id: body.vehicleId } })
       if (!vehicle) throw new ApiError(404, 'Vehicle not found', 'NOT_FOUND')
+      if (vehicle.fitnessStatus !== 'Fit' || ['Retired','OutOfService'].includes(vehicle.status)) throw new ApiError(409, 'Vehicle is not cleared for booking', 'VEHICLE_UNSAFE')
       const conflict = await tx.booking.findFirst({ where: { vehicleId: body.vehicleId, status: { in: ['Requested','Approved','DriverPending','ReadyForCheckout','CheckedOut','ReturnPending','Confirmed','Unconfirmed'] }, startDate: { lt: endDate }, endDate: { gt: startDate } } })
       if (conflict) throw new ApiError(409, 'Vehicle is unavailable for the selected dates', 'SCHEDULE_CONFLICT')
+      const maintenanceConflict = await tx.workOrders.findFirst({ where:{ vehicleId:body.vehicleId, status:{ in:['Scheduled','InProgress','AwaitingInspection','Rework'] }, scheduledStart:{ lt:endDate }, scheduledEnd:{ gt:startDate } } })
+      if (maintenanceConflict) throw new ApiError(409, 'Vehicle is unavailable during scheduled maintenance', 'SCHEDULE_CONFLICT')
       const policies = await tx.policySettings.findMany()
       const val = (key: string) => {
         const value = policies.find(p => p.key === key)?.decimalValue
