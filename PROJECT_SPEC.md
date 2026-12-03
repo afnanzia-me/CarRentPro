@@ -1,6 +1,8 @@
 # CarRentPro Four-Module Implementation Specification
 
 Status: implemented four-module baseline; Phase 1 and subsequent verified migrations are deployed. Sections below remain the governing design specification, while dated deployment/test evidence is maintained in `IMPLEMENTATION_PROGRESS.md`.
+
+Submission-integrity correction: new bookings persist pickup/return branches and an immutable agreed daily-rate snapshot. Driver assignment decisions, cancellation, checkout/return, work-order scheduling/transitions and inspections use serialized canonical commands. Return recording is the atomic Admin authorization boundary; completion additionally requires a return record, passed return inspection and zero outstanding rental charges. Legacy driver-assisted bookings without a reliable agreed-rate snapshot require explicit review rather than reconstructing a rate.
 Target: existing Next.js 14 + React + TypeScript + Prisma + SQL Server application using `CarRentalDB`.  
 UI rule: extend one shared UI layer: dashboard shell, typography/color/spacing tokens, KPI cards, data tables, filter/search bars, forms, dialogs, badges, toasts, pagination, and standard loading-skeleton, empty, error, unauthorized, and offline states. Preserve the existing mobile/tablet/desktop breakpoints and responsive table/form behavior. Role-specific sidebars and landing dashboards compose these shared components; do not fork layouts or create a second design system.
 

@@ -218,6 +218,7 @@ model Booking {
   cancellationFreeHoursSnapshot                              Int?
   lateCancellationRateSnapshot                               Decimal?               @db.Decimal(6, 4)
   driverSurchargePerDaySnapshot                              Decimal?               @db.Decimal(10, 2)
+  agreedDailyRateSnapshot                                    Decimal?               @db.Decimal(10, 2)
   currencySnapshot                                           String?                @db.Char(3)
   version                                                    BigInt                 @default(1)
   resolutionRequiredAt                                       DateTime?

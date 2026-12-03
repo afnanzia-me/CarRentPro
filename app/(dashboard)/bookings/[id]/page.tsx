@@ -44,7 +44,7 @@ export default function BookingDetailPage() {
   const lateDaysPreview = returnForm.returnDate && booking
     ? Math.max(0, daysBetween(booking.endDate, returnForm.returnDate))
     : 0
-  const lateFeePreview = lateDaysPreview * Number(booking?.vehicle?.dailyRate || 0)
+  const lateFeePreview = lateDaysPreview * Number(booking?.agreedDailyRateSnapshot || 0) * Number(booking?.lateFeeRateSnapshot || 0)
   const amountPaid     = Number(booking?.payment?.amountPaid || 0)
   const totalBase      = Number(booking?.totalAmount || 0)
   const totalWithFees  = totalBase + lateFeePreview + Number(returnForm.damageCharge || 0)
@@ -66,11 +66,10 @@ export default function BookingDetailPage() {
       body: JSON.stringify({
         bookingId:        Number(id),
         returnDate:       returnForm.returnDate,
-        fuelLevelOut:     booking?.vehicle?.fuelLevelOut || 'Full',
-        fuelLevelIn:      returnForm.fuelLevelIn,
-        vehicleCondition: returnForm.vehicleCondition,
+        fuelLevel:        returnForm.fuelLevelIn === '3/4' ? 'ThreeQuarter' : returnForm.fuelLevelIn === '1/2' ? 'Half' : returnForm.fuelLevelIn === '1/4' ? 'Quarter' : returnForm.fuelLevelIn,
+        damageNotes:      returnForm.vehicleCondition,
         damageCharge:     Number(returnForm.damageCharge || 0),
-        odometerIn:       returnForm.odometerIn ? Number(returnForm.odometerIn) : null,
+        returnMileage:    returnForm.odometerIn === '' ? undefined : Number(returnForm.odometerIn),
         notes:            returnForm.notes,
       }),
     })
@@ -172,7 +171,7 @@ export default function BookingDetailPage() {
           <button onClick={handlePrint} className="flex items-center gap-1.5 px-3 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 text-gray-700">
             <Printer className="w-4 h-4"/>Receipt
           </button>
-          {isActive && !hasReturn && (
+          {booking.status==='CheckedOut' && booking.returnAuthorizedAt && !hasReturn && (
             <>
               {booking.payment?.status !== 'Paid' && (
                 <button onClick={() => setShowPayment(true)}
@@ -183,10 +182,6 @@ export default function BookingDetailPage() {
               <button onClick={() => setShowReturn(true)}
                 className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
                 <RotateCcw className="w-4 h-4"/>Process Return
-              </button>
-              <button onClick={() => setPendingStatus('Cancelled')}
-                className="flex items-center gap-1.5 px-3 py-2 border border-red-200 text-red-600 rounded-lg text-sm hover:bg-red-50">
-                <XCircle className="w-4 h-4"/>Cancel
               </button>
             </>
           )}
@@ -332,7 +327,7 @@ export default function BookingDetailPage() {
               <div><label className="form-label">Damage Charge (PKR)</label>
                 <input type="number" value={returnForm.damageCharge} onChange={e => setReturnForm(f=>({...f,damageCharge:e.target.value}))} placeholder="0" className="form-input"/></div>
               <div><label className="form-label">Odometer In (km)</label>
-                <input type="number" value={returnForm.odometerIn} onChange={e => setReturnForm(f=>({...f,odometerIn:e.target.value}))} placeholder="optional" className="form-input"/></div>
+                <input type="number" min="0" step="1" value={returnForm.odometerIn} onChange={e => setReturnForm(f=>({...f,odometerIn:e.target.value}))} placeholder="optional" className="form-input"/></div>
               <div><label className="form-label">Notes</label>
                 <input value={returnForm.notes} onChange={e => setReturnForm(f=>({...f,notes:e.target.value}))} className="form-input"/></div>
             </div>

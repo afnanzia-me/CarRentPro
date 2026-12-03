@@ -1,5 +1,12 @@
 # CarRentPro Database Schema
 
+## Submission-integrity extension (2026-12-03)
+
+- `Bookings.agreedDailyRateSnapshot DECIMAL(10,2) NULL` preserves the agreed vehicle rate for new rentals; NULL legacy driver-assisted records require reviewed handling for late fees.
+- `pickupBranchId` and `returnBranchId` are validated active branch foreign keys on new bookings.
+- `usp_ScheduleMaintenance` atomically validates repair-request/vehicle ownership, creates the work order, returns its exact ID and updates the linked request.
+- `usp_RecordMaintenanceInspection` rejects negative or decreasing odometer readings. API validation also rejects fractional values.
+
 ## Platform and deployment
 
 - Microsoft SQL Server, accessed through Prisma 5.x.

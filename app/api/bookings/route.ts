@@ -44,6 +44,8 @@ export async function POST(req: Request) {
       await tx.$queryRaw`EXEC sp_getapplock @Resource=${`Vehicle:${body.vehicleId}`}, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=5000`
       const vehicle = await tx.vehicle.findUnique({ where: { id: body.vehicleId } })
       if (!vehicle) throw new ApiError(404, 'Vehicle not found', 'NOT_FOUND')
+      const branchCount = await tx.branch.count({ where:{ id:{ in:[body.pickupBranchId,body.returnBranchId] }, isActive:true } })
+      if (branchCount !== new Set([body.pickupBranchId,body.returnBranchId]).size) throw new ApiError(400, 'Pickup and return branches must be active')
       if (vehicle.fitnessStatus !== 'Fit' || ['Retired','OutOfService'].includes(vehicle.status)) throw new ApiError(409, 'Vehicle is not cleared for booking', 'VEHICLE_UNSAFE')
       const conflict = await tx.booking.findFirst({ where: { vehicleId: body.vehicleId, status: { in: ['Requested','Approved','DriverPending','ReadyForCheckout','CheckedOut','ReturnPending','Confirmed','Unconfirmed'] }, startDate: { lt: endDate }, endDate: { gt: startDate } } })
       if (conflict) throw new ApiError(409, 'Vehicle is unavailable for the selected dates', 'SCHEDULE_CONFLICT')
@@ -61,8 +63,8 @@ export async function POST(req: Request) {
       const created = await tx.booking.create({ data: {
         bookingCode: `BOK-${randomUUID().slice(0,8).toUpperCase()}`, customerId: body.customerId, vehicleId: body.vehicleId,
         startDate, endDate, totalDays, totalAmount: total, securityDeposit: Number((base * val('security_deposit_rate')).toFixed(2)),
-        status: 'Requested', rentalMode: body.driverRequired ? 'WithDriver' : 'SelfDrive', processedById: employee.id, notes: body.notes || null,
-        lateFeeRateSnapshot: val('late_fee_rate'), advancePaymentRateSnapshot: val('advance_payment_rate'), depositRateSnapshot: val('security_deposit_rate'), cancellationFreeHoursSnapshot: val('cancellation_free_hours'), lateCancellationRateSnapshot: val('late_cancellation_rate'), driverSurchargePerDaySnapshot: val('driver_surcharge_per_day'), currencySnapshot: 'PKR',
+        status: 'Requested', rentalMode: body.driverRequired ? 'WithDriver' : 'SelfDrive', pickupBranchId:body.pickupBranchId, returnBranchId:body.returnBranchId, processedById: employee.id, notes: body.notes || null,
+        lateFeeRateSnapshot: val('late_fee_rate'), advancePaymentRateSnapshot: val('advance_payment_rate'), depositRateSnapshot: val('security_deposit_rate'), cancellationFreeHoursSnapshot: val('cancellation_free_hours'), lateCancellationRateSnapshot: val('late_cancellation_rate'), driverSurchargePerDaySnapshot: val('driver_surcharge_per_day'), agreedDailyRateSnapshot:Number(vehicle.dailyRate), currencySnapshot: 'PKR',
       } })
       const payment = await tx.payment.create({ data: { bookingId: created.id, amountPaid: 0, amountDue: total, refundedAmount: 0, paymentMethod: raw.paymentMethod || 'NotRecorded', status: 'Unpaid', receivedById: employee.id, reconciledAt: new Date() } })
       await tx.paymentTransactions.create({ data: { paymentId: payment.id, type: 'Charge', amount: total, status: 'Verified', verifiedByEmployeeId: employee.id, verifiedAt: new Date(), idempotencyKey: `booking-charge:${created.id}` } })

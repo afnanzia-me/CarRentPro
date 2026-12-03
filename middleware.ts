@@ -45,8 +45,11 @@ export default async function middleware(req: NextRequest) {
   if (path === '/dashboard' && role === 'Customer') return NextResponse.redirect(new URL('/customer', req.url))
   if (path === '/dashboard' && role === 'Driver') return NextResponse.redirect(new URL('/driver', req.url))
   if (path === '/dashboard' && role === 'Maintenance') return NextResponse.redirect(new URL('/maintenance/dashboard', req.url))
-  const adminPages = ['/drivers','/refunds','/payment-evidence','/policies','/audit','/checkouts','/cancellations','/customers/verifications']
-  if (!path.startsWith('/api/') && adminPages.some(p => path === p || path.startsWith(`${p}/`)) && !permissions.has('admin_manage')) return NextResponse.redirect(new URL('/dashboard', req.url))
+  const adminPages = ['/vehicles','/bookings','/returns','/payments','/payment-evidence','/expenses','/customers','/employees','/roles','/branches','/reports','/settings','/drivers','/refunds','/policies','/audit','/checkouts','/cancellations']
+  if (!path.startsWith('/api/') && adminPages.some(p => path === p || path.startsWith(`${p}/`)) && !permissions.has('admin_manage')) {
+    const home = role==='Customer'?'/customer':role==='Driver'?'/driver':role==='Maintenance'?'/maintenance/dashboard':'/dashboard'
+    return NextResponse.redirect(new URL(home, req.url))
+  }
   return NextResponse.next()
 }
 

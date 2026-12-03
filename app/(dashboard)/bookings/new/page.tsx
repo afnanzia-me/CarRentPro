@@ -31,6 +31,9 @@ export default function NewBookingPage() {
   const [endDate,       setEndDate]       = useState('')
   const [availability,  setAvailability]  = useState<'idle'|'checking'|'available'|'conflict'>('idle')
   const [conflictMsg,   setConflictMsg]   = useState('')
+  const [branches,      setBranches]      = useState<any[]>([])
+  const [pickupBranchId,setPickupBranchId]= useState('')
+  const [returnBranchId,setReturnBranchId]= useState('')
 
   // Payment
   const [notes,           setNotes]           = useState('')
@@ -64,6 +67,7 @@ export default function NewBookingPage() {
       .then(r => r.json())
       .then(d => setVehicles(Array.isArray(d?.data) ? d.data : []))
   }, [])
+  useEffect(()=>{fetch('/api/branches').then(r=>r.json()).then(data=>setBranches(Array.isArray(data?.data)?data.data.filter((item:any)=>item.isActive):[]))},[])
 
   const filteredVehicles = vehicles.filter(v =>
     !vehicleSearch ||
@@ -104,13 +108,14 @@ export default function NewBookingPage() {
     if (!customer) { toast.error('Select a customer'); return }
     if (!vehicle)  { toast.error('Select a vehicle');  return }
     if (!startDate || !endDate) { toast.error('Select dates'); return }
+    if (!pickupBranchId || !returnBranchId) { toast.error('Select pickup and return branches'); return }
     if (availability === 'conflict') { toast.error('Vehicle has a booking conflict'); return }
     setSubmitting(true)
     const r = await fetch('/api/bookings', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         customerId: customer.id, vehicleId: vehicle.id,
-        startDate, endDate, notes,
+        startDate, endDate, pickupBranchId:Number(pickupBranchId), returnBranchId:Number(returnBranchId), notes,
         securityDeposit: securityDeposit ? Number(securityDeposit) : null,
         upfrontPayment:  upfrontPayment  ? Number(upfrontPayment)  : 0,
         paymentMethod, fuelLevelOut,
@@ -269,6 +274,7 @@ export default function NewBookingPage() {
               <input type="date" value={endDate} min={startDate || new Date().toISOString().split('T')[0]}
                 onChange={e => setEndDate(e.target.value)} className="form-input"/></div>
           </div>
+          <div className="grid grid-cols-2 gap-4"><div><label className="form-label">Pickup Branch *</label><select value={pickupBranchId} onChange={e=>setPickupBranchId(e.target.value)} className="form-input"><option value="">Select branch</option>{branches.map(branch=><option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></div><div><label className="form-label">Return Branch *</label><select value={returnBranchId} onChange={e=>setReturnBranchId(e.target.value)} className="form-input"><option value="">Select branch</option>{branches.map(branch=><option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></div></div>
 
           <div>
             <label className="form-label">Search Vehicle</label>
@@ -314,7 +320,7 @@ export default function NewBookingPage() {
 
           <div className="flex gap-3">
             <button onClick={() => setStep(1)} className="btn btn-secondary flex-1">← Back</button>
-            <button onClick={() => setStep(3)} disabled={!vehicle || !startDate || !endDate || availability === 'conflict'}
+            <button onClick={() => setStep(3)} disabled={!vehicle || !startDate || !endDate || !pickupBranchId || !returnBranchId || availability === 'conflict'}
               className="btn btn-primary flex-1 disabled:opacity-50">
               Continue to Payment →
             </button>

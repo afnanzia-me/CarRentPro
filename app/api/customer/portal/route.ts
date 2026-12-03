@@ -15,7 +15,7 @@ export async function GET() {
     const actor = await own()
     const [customer, bookings, notifications, fleet, branches, policies] = await Promise.all([
       prisma.customer.findUnique({ where: { id: actor.customerId! }, include: { Users: { select: { username:true, email:true, isActive:true } } } }),
-      prisma.booking.findMany({ where: { customerId:actor.customerId! }, include: { vehicle:true, payment:{ include:{ PaymentTransactions:true } }, DriverAssignments:{ include:{ Employees_DriverAssignments_driverEmployeeIdToEmployees:true } }, CancellationRequests:true, Feedback:true }, orderBy:{ createdAt:'desc' } }),
+      prisma.booking.findMany({ where: { customerId:actor.customerId! }, include: { vehicle:true, Branches_Bookings_pickupBranchIdToBranches:true, Branches_Bookings_returnBranchIdToBranches:true, payment:{ include:{ PaymentTransactions:true } }, DriverAssignments:{ include:{ Employees_DriverAssignments_driverEmployeeIdToEmployees:true } }, CancellationRequests:true, Feedback:true }, orderBy:{ createdAt:'desc' } }),
       prisma.notification.findMany({ where:{ userId:actor.userId }, orderBy:{ createdAt:'desc' }, take:50 }),
       prisma.vehicle.findMany({ where:{ status:{ notIn:['Retired','OutOfService'] } }, include:{ branch:true }, orderBy:{ dailyRate:'asc' } }),
       prisma.branch.findMany({ where:{ isActive:true } }),

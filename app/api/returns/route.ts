@@ -23,29 +23,29 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: 'Validation failed', issues: parsed.error.flatten() }, { status: 400 })
     const body = parsed.data
     const result = await prisma.$transaction(async tx => {
+      await tx.$queryRaw`EXEC sp_getapplock @Resource=${`Booking:${body.bookingId}`}, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=5000`
       const booking = await tx.booking.findUnique({ where: { id: body.bookingId }, include: { vehicle: true, payment: { include: { PaymentTransactions: true } }, returnRecord: true } })
       if (!booking) throw new ApiError(404, 'Booking not found', 'NOT_FOUND')
       if (booking.returnRecord) throw new ApiError(409, 'Booking has already been returned', 'ALREADY_RETURNED')
       if (booking.status !== 'CheckedOut') throw new ApiError(409, 'Only a checked-out rental can be returned', 'INVALID_RETURN_STATE')
+      // This protected command is the atomic Admin authorization-and-recording boundary.
       await tx.$queryRaw`EXEC sp_getapplock @Resource=${`Vehicle:${booking.vehicleId}`}, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=5000`
       const returnDate = new Date(body.returnDate), elapsed = returnDate.getTime() - booking.endDate.getTime()
       const lateDays = Math.max(0, Math.ceil(elapsed / 86400000))
       if (lateDays > 0 && booking.lateFeeRateSnapshot == null) throw new ApiError(409, 'Legacy booking has no approved late-fee snapshot; record an explicit reviewed adjustment instead', 'LEGACY_POLICY_REVIEW')
       const lateRate = Number(booking.lateFeeRateSnapshot ?? 0)
-      const lateFee = Number((lateDays * Number(booking.vehicle.dailyRate) * lateRate).toFixed(2))
+      let agreedDailyRate = booking.agreedDailyRateSnapshot == null ? null : Number(booking.agreedDailyRateSnapshot)
+      if (agreedDailyRate == null && booking.rentalMode !== 'WithDriver' && booking.totalDays > 0) agreedDailyRate = Number(booking.totalAmount) / booking.totalDays
+      if (lateDays > 0 && agreedDailyRate == null) throw new ApiError(409, 'Legacy booking has no reliable agreed-rate snapshot; record an explicit reviewed adjustment instead', 'LEGACY_RATE_REVIEW')
+      const lateFee = Number((lateDays * Number(agreedDailyRate ?? 0) * lateRate).toFixed(2))
       const damageCharge = Number(body.damageCharge || 0)
       const ret = await tx.return.create({ data: { bookingId: booking.id, actualReturnDate: returnDate, lateDays, lateFee, damageCharge, vehicleCondition: body.damageNotes || 'Pending inspection', fuelLevelIn: body.fuelLevel || null, odometerIn: body.returnMileage || null, processedById: employee.id, notes: body.notes || null, returnStatus: 'PendingInspection' } })
       if (booking.payment) {
         for (const [kind, amount] of [['late',lateFee],['damage',damageCharge]] as const) if (amount > 0) await tx.paymentTransactions.create({ data: { paymentId: booking.payment.id, type: 'Charge', amount, status: 'Verified', verifiedByEmployeeId: employee.id, verifiedAt: new Date(), idempotencyKey: `return-${kind}:${ret.id}` } })
-        const charges = booking.payment.PaymentTransactions.filter(x => x.status === 'Verified' && x.type === 'Charge').reduce((n,x)=>n+Number(x.amount),0) + lateFee + damageCharge
-        const credits = booking.payment.PaymentTransactions.filter(x => x.status === 'Verified' && x.type === 'Credit').reduce((n,x)=>n+Number(x.amount),0)
-        const paid = booking.payment.PaymentTransactions.filter(x => x.status === 'Verified' && x.type === 'Payment').reduce((n,x)=>n+Number(x.amount),0)
-        const refunds = booking.payment.PaymentTransactions.filter(x => x.status === 'Verified' && x.type === 'Refund').reduce((n,x)=>n+Number(x.amount),0)
-        const due = charges - credits, outstanding = Math.max(due - (paid-refunds),0)
-        await tx.payment.update({ where: { id: booking.payment.id }, data: { amountDue: due, amountPaid: paid, refundedAmount: refunds, status: outstanding===0?'Paid':paid>0?'Partial':'Unpaid', reconciledAt: new Date() } })
+        await tx.$executeRaw`EXEC dbo.usp_ReconcilePayment @PaymentId=${booking.payment.id}`
       }
       await tx.booking.update({ where: { id: booking.id }, data: { status: 'ReturnPending', returnAuthorizedAt: new Date(), returnAuthorizedByEmployeeId: employee.id } })
-      await tx.vehicle.update({ where: { id: booking.vehicleId }, data: { status: 'InspectionDue', fitnessStatus: 'PendingInspection', currentOdometer: body.returnMileage || undefined, version: { increment: 1 } } })
+      await tx.vehicle.update({ where: { id: booking.vehicleId }, data: { status: 'InspectionDue', fitnessStatus: 'PendingInspection', currentOdometer: body.returnMileage ?? undefined, version: { increment: 1 } } })
       await tx.bookingLog.create({ data: { bookingId: booking.id, action: 'ReturnPendingInspection', detail: `Late days ${lateDays}; late charge PKR ${lateFee.toFixed(2)}`, userId: actor.userId } })
       await writeAudit(tx, { userId: actor.userId, action: 'return.record', entityType: 'Return', entityId: ret.id })
       return { ret, lateDays, lateFee, damageCharge }
