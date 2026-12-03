@@ -265,11 +265,11 @@ There must be one canonical implementation per rule: application services orches
 
 The four role-specific dashboards are responsive and visually consistent with the existing application; APIs enforce the matrix; migrations preserve existing data; all state changes follow the canonical transitions; vehicle, driver, and maintenance overlaps are prevented at service and database levels; financial summaries reconcile to immutable transactions; and the acceptance suite passes against a restored SQL Server test copy before production migration.
 
-### Implementation boundary after Phase 1
+### Current implementation boundary
 
-Completed: schema foundation, canonical User-role authorization, Admin compatibility APIs, immutable ledger/reconciliation procedures, booking locks, policy snapshots, overdue generation/polling, and Admin-resolution flags. Planned for later phases: Customer/Driver/Maintenance dashboards and workflow endpoints, booking approval UI/API, cancellation request UI/API, refund/deposit UI endpoints, and full maintenance execution UI. A planned item is not represented as working merely because its table or procedure exists.
+Completed: schema/security foundation; canonical User-role authorization; immutable ledger/reconciliation; booking, driver, maintenance and finance locks; approved policy snapshots; Admin-resolution flags; and the four role dashboards and core workflows. Remaining enhancements must not be represented as working merely because a table or procedure exists.
 
-**Deployment status (2026-11-28):** Phase 1 remains deployed to active `CarRentalDB`. The accelerated Admin command layer and screens for verification, lifecycle actions, drivers, finance/deposits/refunds, policies, audit, and resolution queues are implemented. The legacy Manager permission migration is deployed after verified backup. Customer, Driver, and Maintenance role workflow UIs and the remaining Admin evidence/receipt/cancellation presentation work remain planned and must not be represented as complete.
+**Deployment status (2026-12-03):** All 14 reviewed migrations, including `20261203090000_submission_integrity`, are deployed to active `CarRentalDB` after checksum backup and integrity verification. Legacy bookings intentionally retain NULL rate snapshots and preserved historical totals. Post-deployment DBCC CHECKDB and the authenticated four-role smoke suite passed; localhost uses active `CarRentalDB` while destructive regression tests remain isolated to `CarRentalDB_Phase1_Test`.
 
 ## Approved configurable policies
 
