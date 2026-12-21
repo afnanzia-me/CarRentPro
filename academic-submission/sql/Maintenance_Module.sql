@@ -37,12 +37,25 @@ FROM dbo.Parts p LEFT JOIN dbo.WorkOrderParts wp ON wp.partId=p.id ORDER BY p.na
 SELECT mr.id,v.registrationNumber,mr.maintenanceType,mr.completedDate,mr.cost,mr.odometer,mr.fitnessResult,mr.nextServiceDate
 FROM dbo.MaintenanceRecords mr JOIN dbo.Vehicles v ON v.id=mr.vehicleId ORDER BY mr.scheduledDate DESC;
 
--- Record-changing examples: canonical scheduling and fitness inspection procedures.
-DECLARE @RunChanges bit=0,@VehicleId int=NULL,@RepairRequestId int=NULL,@ProviderId int=NULL,
+-- Record-changing demonstrations are deliberately separate lifecycle operations.
+DECLARE @RunSchedule bit=0,@RunInspection bit=0,@VehicleId int=NULL,@RepairRequestId int=NULL,@ProviderId int=NULL,
  @MaintenanceEmployeeId int=NULL,@Start datetime2=DATEADD(day,7,SYSUTCDATETIME()),@End datetime2=DATEADD(day,8,SYSUTCDATETIME()),@WorkOrderId int=NULL;
-IF @RunChanges=1
+
+IF @RunSchedule=1 OR @RunInspection=1
+  IF DB_NAME()<>'CarRentalDB_Phase1_Test' THROW 52300,'Maintenance demonstrations are restricted to CarRentalDB_Phase1_Test.',1;
+
+-- Operation A: schedule work. Note the returned work-order ID, then progress it to AwaitingInspection separately.
+IF @RunSchedule=1
 BEGIN
+  IF @VehicleId IS NULL OR @MaintenanceEmployeeId IS NULL THROW 52301,'Supply vehicle and maintenance employee IDs.',1;
   EXEC dbo.usp_ScheduleMaintenance @VehicleId,@RepairRequestId,@ProviderId,@MaintenanceEmployeeId,@Start,@End,0,NULL;
-  EXEC dbo.usp_RecordMaintenanceInspection @VehicleId,NULL,@WorkOrderId,'Fitness',@MaintenanceEmployeeId,NULL,NULL,'Pass',N'Checklist completed in SSMS demonstration';
+END;
+
+-- Operation B: inspect an existing work order only after its status is AwaitingInspection.
+IF @RunInspection=1
+BEGIN
+  DECLARE @InspectionVehicleId int=(SELECT vehicleId FROM dbo.WorkOrders WHERE id=@WorkOrderId AND status='AwaitingInspection');
+  IF @InspectionVehicleId IS NULL OR @MaintenanceEmployeeId IS NULL THROW 52302,'Supply an AwaitingInspection work-order ID and inspector ID.',1;
+  EXEC dbo.usp_RecordMaintenanceInspection @InspectionVehicleId,NULL,@WorkOrderId,'Service',@MaintenanceEmployeeId,NULL,NULL,'Pass',N'Checklist completed in SSMS demonstration';
 END;
 GO

@@ -11,8 +11,19 @@ DECLARE @CustomerId int=(SELECT TOP(1) id FROM dbo.Customers ORDER BY id),
 SELECT c.id,c.fullName,c.email,c.phone,c.address,c.licenseNumber,c.licenseExpiry,c.verificationStatus,u.username,u.isActive
 FROM dbo.Customers c LEFT JOIN dbo.Users u ON u.customerId=c.id WHERE c.id=@CustomerId;
 
--- 2. Date-based vehicle availability uses the canonical procedure.
+-- 2a. Catalogue scheduling availability: may include PendingInspection vehicles for future planning.
 EXEC dbo.usp_CheckVehicleAvailability @StartDate=@Pickup,@EndDate=@Return,@Category=NULL,@MaxRate=NULL;
+
+-- 2b. Booking eligibility is stricter: Fit, safe physical state, and no canonical/legacy conflicts.
+SELECT v.id,v.registrationNumber,v.make,v.model,v.[year],v.dailyRate,v.status,v.fitnessStatus,br.name branchName
+FROM dbo.Vehicles v JOIN dbo.Branches br ON br.id=v.branchId
+WHERE v.fitnessStatus='Fit' AND v.status NOT IN('Retired','OutOfService')
+ AND NOT EXISTS(SELECT 1 FROM dbo.Bookings b WHERE b.vehicleId=v.id
+   AND b.status IN('Requested','Approved','DriverPending','ReadyForCheckout','CheckedOut','ReturnPending','Confirmed','Unconfirmed')
+   AND b.startDate<@Return AND b.endDate>@Pickup)
+ AND NOT EXISTS(SELECT 1 FROM dbo.WorkOrders w WHERE w.vehicleId=v.id
+   AND w.status IN('Scheduled','InProgress','AwaitingInspection','Rework') AND w.scheduledStart<@Return AND w.scheduledEnd>@Pickup)
+ORDER BY v.dailyRate;
 
 -- 3. Booking history with pickup/return branches and current status.
 SELECT b.id,b.bookingCode,v.make,v.model,v.registrationNumber,b.rentalMode,b.startDate,b.endDate,
@@ -48,6 +59,7 @@ SELECT TOP(50) title,message,[type],isRead,createdAt FROM dbo.Notifications WHER
 DECLARE @RunChanges bit=0,@BookingId int=NULL;
 IF @RunChanges=1
 BEGIN
+  IF DB_NAME()<>'CarRentalDB_Phase1_Test' THROW 52101,'Record-changing demonstrations are restricted to CarRentalDB_Phase1_Test.',1;
   IF @BookingId IS NULL OR NOT EXISTS(SELECT 1 FROM dbo.Bookings WHERE id=@BookingId AND customerId=@CustomerId)
     THROW 52100,'Supply a booking owned by this customer.',1;
   BEGIN TRY BEGIN TRAN;

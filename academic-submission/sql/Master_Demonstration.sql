@@ -16,7 +16,7 @@ PRINT '2. ADMIN DASHBOARD AND FLEET VIEW';
 EXEC dbo.usp_GetDashboardSummary;
 SELECT TOP(20) * FROM dbo.vw_VehicleFleetSummary ORDER BY registrationNumber;
 
-PRINT '3. CUSTOMER: DATE-BASED AVAILABILITY';
+PRINT '3. CUSTOMER: CATALOGUE SCHEDULING AVAILABILITY';
 DECLARE @Pickup datetime2=DATEADD(day,7,SYSUTCDATETIME()),@Return datetime2=DATEADD(day,10,SYSUTCDATETIME());
 EXEC dbo.usp_CheckVehicleAvailability @StartDate=@Pickup,@EndDate=@Return,@Category=NULL,@MaxRate=NULL;
 
@@ -31,10 +31,10 @@ PRINT '5. AGGREGATION/GROUPING: VERIFIED FINANCIAL LEDGER';
 SELECT pt.[type],COUNT(*) transactionCount,SUM(pt.amount) totalAmount
 FROM dbo.PaymentTransactions pt WHERE pt.status='Verified' GROUP BY pt.[type] ORDER BY pt.[type];
 
-PRINT '6. SUBQUERY: VEHICLES WITH NO ACTIVE SCHEDULING CONFLICT';
+PRINT '6. BOOKING ELIGIBILITY: FIT VEHICLES WITH NO CURRENT OR LEGACY CONFLICT';
 SELECT v.id,v.registrationNumber,v.make,v.model,v.fitnessStatus
 FROM dbo.Vehicles v WHERE v.fitnessStatus='Fit' AND v.status NOT IN('Retired','OutOfService')
-AND NOT EXISTS(SELECT 1 FROM dbo.Bookings b WHERE b.vehicleId=v.id AND b.status IN('Requested','Approved','DriverPending','ReadyForCheckout','CheckedOut','ReturnPending') AND b.startDate<@Return AND b.endDate>@Pickup)
+AND NOT EXISTS(SELECT 1 FROM dbo.Bookings b WHERE b.vehicleId=v.id AND b.status IN('Requested','Approved','DriverPending','ReadyForCheckout','CheckedOut','ReturnPending','Confirmed','Unconfirmed') AND b.startDate<@Return AND b.endDate>@Pickup)
 AND NOT EXISTS(SELECT 1 FROM dbo.WorkOrders w WHERE w.vehicleId=v.id AND w.status IN('Scheduled','InProgress','AwaitingInspection','Rework') AND w.scheduledStart<@Return AND w.scheduledEnd>@Pickup);
 
 PRINT '7. DRIVER: ASSIGNMENTS, LICENCE AND LEAVE';
@@ -60,14 +60,25 @@ PRINT '10. TRANSACTION/DML DEMONSTRATION (DISABLED; ROLLBACK WHEN ENABLED)';
 DECLARE @RunChanges bit=0,@BookingId int=NULL,@AdminEmployeeId int=NULL;
 IF @RunChanges=1
 BEGIN
+  IF DB_NAME()<>'CarRentalDB_Phase1_Test' THROW 52901,'DML demonstrations are restricted to CarRentalDB_Phase1_Test.',1;
   IF @BookingId IS NULL OR @AdminEmployeeId IS NULL THROW 52900,'Supply safe demonstration IDs.',1;
   BEGIN TRY
     BEGIN TRAN;
+    -- INSERT demonstration: create a disposable notification inside this transaction.
+    DECLARE @DemoNotificationId int;
+    INSERT dbo.Notifications(title,message,[type],isRead,createdAt,deduplicationKey)
+    VALUES(N'SSMS demonstration',N'Temporary row used to demonstrate INSERT and DELETE.',N'academic',0,SYSUTCDATETIME(),CONCAT(N'academic:',NEWID()));
+    SET @DemoNotificationId=SCOPE_IDENTITY();
+
+    -- UPDATE demonstration: modify one selected test booking.
     UPDATE dbo.Bookings SET notes=CONCAT(ISNULL(notes,''),N' [SSMS transaction demo]'),processedById=@AdminEmployeeId
     WHERE id=@BookingId;
     SELECT id,bookingCode,notes,processedById FROM dbo.Bookings WHERE id=@BookingId;
-    ROLLBACK; -- The academic demonstration never persists this update.
-    PRINT 'Demonstration update rolled back successfully.';
+
+    -- DELETE demonstration: remove only the disposable row created above.
+    DELETE dbo.Notifications WHERE id=@DemoNotificationId AND [type]=N'academic';
+    ROLLBACK; -- The academic demonstration never persists any of these DML operations.
+    PRINT 'INSERT, UPDATE and DELETE demonstrations rolled back successfully.';
   END TRY BEGIN CATCH IF @@TRANCOUNT>0 ROLLBACK; THROW; END CATCH;
 END
 ELSE PRINT 'Record-changing demonstration skipped (@RunChanges=0).';

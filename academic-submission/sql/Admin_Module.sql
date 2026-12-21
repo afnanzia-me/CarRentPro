@@ -76,6 +76,7 @@ FROM dbo.AuditLogs a LEFT JOIN dbo.Users u ON u.id=a.userId ORDER BY a.createdAt
 DECLARE @RunChanges bit=0,@CustomerId int=NULL,@AdminEmployeeId int=NULL,@BookingId int=NULL;
 IF @RunChanges=1
 BEGIN
+  IF DB_NAME()<>'CarRentalDB_Phase1_Test' THROW 52002,'Record-changing demonstrations are restricted to CarRentalDB_Phase1_Test.',1;
   IF @AdminEmployeeId IS NULL THROW 52000,'Supply @AdminEmployeeId.',1;
   BEGIN TRY
     BEGIN TRAN;

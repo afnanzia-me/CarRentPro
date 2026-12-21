@@ -1,3 +1,9 @@
+/*
+  INSTALLATION / REFERENCE SCRIPT.
+  This file reproduces the existing CarRentPro views, procedures, triggers and indexes.
+  Do not execute it unnecessarily against the active CarRentalDB. Use it for review,
+  submission, or controlled installation/recovery after an approved backup.
+*/
 USE [CarRentalDB];
 GO
 SET NOCOUNT ON;

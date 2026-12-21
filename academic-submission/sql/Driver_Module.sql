@@ -42,6 +42,7 @@ SELECT TOP(50) title,message,[type],isRead,createdAt FROM dbo.Notifications WHER
 DECLARE @RunChanges bit=0,@AssignmentId int=NULL,@LeaveStart datetime2=DATEADD(day,14,SYSUTCDATETIME()),@LeaveEnd datetime2=DATEADD(day,15,SYSUTCDATETIME());
 IF @RunChanges=1
 BEGIN
+  IF DB_NAME()<>'CarRentalDB_Phase1_Test' THROW 52201,'Record-changing demonstrations are restricted to CarRentalDB_Phase1_Test.',1;
   BEGIN TRY BEGIN TRAN;
     INSERT dbo.DriverUnavailability(driverEmployeeId,startAt,endAt,[type],reason,status)
     VALUES(@DriverEmployeeId,@LeaveStart,@LeaveEnd,'Leave',N'Academic demonstration','Requested');
