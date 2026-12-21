@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2860" height="1570" viewBox="0 0 2860 1570" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif">
+<title>CarRentPro — Car Maintenance Module — Chen ERD</title>
+<rect x="0" y="0" width="2860" height="1570" fill="#FFFFFF"/>
+<g id="title">
+<text x="44" y="64" font-size="30" font-weight="bold" text-anchor="start" fill="#1A1A1A">CarRentPro — Car Maintenance Module</text>
+<text x="44" y="94" font-size="15" text-anchor="start" fill="#444">Chen ERD · one shared Microsoft SQL Server database (Prisma) · 17 entities · 43 relationships (one diamond per foreign key)</text>
+</g>
+<g id="attribute-links" stroke="#6B6B6B" stroke-width="1.1">
+<line x1="2738" y1="694" x2="2680" y2="714"/>
+<line x1="2714" y1="732" x2="2680" y2="732"/>
+<line x1="2726" y1="770" x2="2680" y2="750"/>
+<line x1="2562" y1="353" x2="2562" y2="384"/>
+<line x1="2626" y1="353" x2="2626" y2="384"/>
+<line x1="1364" y1="1431" x2="1370" y2="1400"/>
+<line x1="1428" y1="1431" x2="1432" y2="1400"/>
+<line x1="1496" y1="1431" x2="1494" y2="1400"/>
+<line x1="2084" y1="353" x2="2098" y2="384"/>
+<line x1="2156" y1="353" x2="2160" y2="384"/>
+<line x1="2232" y1="353" x2="2222" y2="384"/>
+<line x1="564" y1="673" x2="642" y2="704"/>
+<line x1="672" y1="673" x2="704" y2="704"/>
+<line x1="812" y1="673" x2="766" y2="704"/>
+<line x1="1320" y1="649" x2="1320" y2="680"/>
+<line x1="1392" y1="649" x2="1432" y2="680"/>
+<line x1="1504" y1="649" x2="1504" y2="680"/>
+<line x1="1332" y1="1127" x2="1332" y2="1096"/>
+<line x1="1420" y1="1127" x2="1432" y2="1096"/>
+<line x1="1520" y1="1127" x2="1520" y2="1096"/>
+<line x1="588" y1="353" x2="610" y2="384"/>
+<line x1="688" y1="353" x2="696" y2="384"/>
+<line x1="796" y1="353" x2="782" y2="384"/>
+<line x1="2570" y1="1431" x2="2570" y2="1400"/>
+<line x1="2626" y1="1431" x2="2626" y2="1400"/>
+<line x1="2064" y1="673" x2="2082" y2="704"/>
+<line x1="2128" y1="673" x2="2160" y2="704"/>
+<line x1="2224" y1="673" x2="2224" y2="704"/>
+<line x1="2520" y1="1111" x2="2538" y2="1080"/>
+<line x1="2580" y1="1111" x2="2600" y2="1080"/>
+<line x1="2660" y1="1111" x2="2660" y2="1080"/>
+<line x1="572" y1="1111" x2="642" y2="1080"/>
+<line x1="664" y1="1111" x2="704" y2="1080"/>
+<line x1="796" y1="1111" x2="766" y2="1080"/>
+<line x1="188" y1="1431" x2="194" y2="1400"/>
+<line x1="244" y1="1431" x2="256" y2="1400"/>
+<line x1="312" y1="1431" x2="312" y2="1400"/>
+<line x1="2080" y1="993" x2="2090" y2="1024"/>
+<line x1="2148" y1="993" x2="2160" y2="1024"/>
+<line x1="2228" y1="993" x2="2228" y2="1024"/>
+<line x1="226" y1="353" x2="226" y2="384"/>
+<line x1="290" y1="353" x2="290" y2="384"/>
+<line x1="390" y1="1014" x2="352" y2="1034"/>
+<line x1="410" y1="1052" x2="352" y2="1052"/>
+<line x1="386" y1="1090" x2="352" y2="1070"/>
+<line x1="118" y1="694" x2="176" y2="714"/>
+<line x1="130" y1="732" x2="176" y2="732"/>
+<line x1="142" y1="770" x2="176" y2="750"/>
+</g>
+<g id="connectors" fill="none" stroke="#2B2B2B" stroke-width="1.45" stroke-linejoin="miter">
+<path data-type="connector" data-rel="42" data-role="child" data-entity="WorkOrders" data-min="0" data-max="1" d="M1216,568 L1200,568 L1200,488 L997,488 A5,5.5 0 0 0 987,488 L981,488 A5,5.5 0 0 0 971,488 L709,488 A5,5.5 0 0 0 699,488 L613,488 A5,5.5 0 0 0 603,488 L261,488 A5,5.5 0 0 0 251,488 L176,488 L176,656 L192,656 L192,704"/>
+<path data-type="connector" data-rel="42" data-role="parent" data-entity="RepairRequests" data-min="0" data-max="1" d="M1360,568 L1600,568 L1600,312 L2816,312 L2816,1232 L2605,1232 A5,5.5 0 0 0 2595,1232 L2208,1232 L2208,1080"/>
+<path data-type="connector" data-rel="37" data-role="child" data-entity="RepairRequests" data-min="0" data-max="N" d="M1832,1144 L1848,1144 L1848,1200 L2088,1200 L2088,1080"/>
+<path data-type="connector" data-rel="37" data-role="parent" data-entity="Vehicles" data-min="1" data-max="1" d="M1736,1144 L1677,1144 A5,5.5 0 0 0 1667,1144 L1584,1144 L1584,1272 L1445,1272 A5,5.5 0 0 0 1435,1272 L1381,1272 A5,5.5 0 0 0 1371,1272 L1253,1272 A5,5.5 0 0 0 1243,1272 L893,1272 A5,5.5 0 0 0 883,1272 L544,1272 L544,944 L571,944 A5,5.5 0 0 1 581,944 L616,944 L616,808 L640,808 L640,760"/>
+<path data-type="connector" data-rel="12" data-role="parent" data-entity="Customers" data-min="1" data-max="1" d="M1576,424 L1595,424 A5,5.5 0 0 1 1605,424 L2080,424"/>
+<path data-type="connector" data-rel="12" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1464,424 L992,424 L992,512 L981,512 A5,5.5 0 0 0 971,512 L896,512 L896,1000 L1059,1000 A5,5.5 0 0 1 1069,1000 L1083,1000 A5,5.5 0 0 1 1093,1000 L1099,1000 A5,5.5 0 0 1 1109,1000 L1128,1000 L1128,1016 L1176,1016"/>
+<path data-type="connector" data-rel="7" data-role="child" data-entity="Employees" data-min="0" data-max="N" d="M2064,568 L1984,568 L1984,512 L1901,512 A5,5.5 0 0 0 1891,512 L1648,512 L1648,680"/>
+<path data-type="connector" data-rel="7" data-role="parent" data-entity="Roles" data-min="1" data-max="1" d="M2160,568 L2208,568 L2208,488 L2219,488 A5,5.5 0 0 1 2229,488 L2536,488 L2536,440"/>
+<path data-type="connector" data-rel="8" data-role="parent" data-entity="Users" data-min="1" data-max="1" d="M2448,720 L2464,720 L2464,744 L2520,744"/>
+<path data-type="connector" data-rel="8" data-role="child" data-entity="Employees" data-min="0" data-max="1" d="M2376,696 L2376,632 L1696,632 L1696,680"/>
+<path data-type="connector" data-rel="4" data-role="parent" data-entity="Branches" data-min="1" data-max="1" d="M1152,1360 L1243,1360 A5,5.5 0 0 1 1253,1360 L1352,1360"/>
+<path data-type="connector" data-rel="4" data-role="child" data-entity="Vehicles" data-min="0" data-max="N" d="M1056,1360 L888,1360 L888,1008 L880,1008 L880,824 L744,824 L744,760"/>
+<path data-type="connector" data-rel="6" data-role="parent" data-entity="Branches" data-min="1" data-max="1" d="M1248,1192 L1248,1384 L1352,1384"/>
+<path data-type="connector" data-rel="6" data-role="child" data-entity="Employees" data-min="0" data-max="N" d="M1200,1168 L1181,1168 A5,5.5 0 0 0 1171,1168 L1064,1168 L1064,824 L1099,824 A5,5.5 0 0 1 1109,824 L1171,824 A5,5.5 0 0 1 1181,824 L1200,824 L1200,776"/>
+<path data-type="connector" data-rel="27" data-role="parent" data-entity="Bookings" data-min="1" data-max="1" d="M1912,1144 L1856,1144 L1856,1096 L1792,1096 L1792,1080 L1688,1080"/>
+<path data-type="connector" data-rel="27" data-role="child" data-entity="Incidents" data-min="0" data-max="N" d="M2024,1144 L2083,1144 A5,5.5 0 0 1 2093,1144 L2203,1144 A5,5.5 0 0 1 2213,1144 L2472,1144 L2472,952 L2515,952 A5,5.5 0 0 1 2525,952 L2560,952 L2560,1024"/>
+<path data-type="connector" data-rel="21" data-role="child" data-entity="Notifications" data-min="0" data-max="N" d="M2144,1360 L2520,1360"/>
+<path data-type="connector" data-rel="21" data-role="parent" data-entity="Bookings" data-min="0" data-max="1" d="M2016,1360 L1672,1360 L1672,1096"/>
+<path data-type="connector" data-rel="40" data-role="parent" data-entity="Employees" data-min="1" data-max="1" d="M1184,600 L1200,600 L1200,680"/>
+<path data-type="connector" data-rel="40" data-role="child" data-entity="WorkOrders" data-min="0" data-max="N" d="M1056,600 L1040,600 L1040,632 L981,632 A5,5.5 0 0 0 971,632 L901,632 A5,5.5 0 0 0 891,632 L877,632 A5,5.5 0 0 0 867,632 L488,632 L488,640 L352,640 L352,632 L341,632 A5,5.5 0 0 0 331,632 L296,632 L296,704"/>
+<path data-type="connector" data-rel="30" data-role="child" data-entity="Inspections" data-min="0" data-max="N" d="M920,1144 L893,1144 A5,5.5 0 0 0 883,1144 L864,1144 L864,976 L768,976 L768,1024"/>
+<path data-type="connector" data-rel="30" data-role="parent" data-entity="Employees" data-min="1" data-max="1" d="M1016,1144 L1032,1144 L1032,1104 L1059,1104 A5,5.5 0 0 1 1069,1104 L1104,1104 L1104,760 L1152,760"/>
+<path data-type="connector" data-rel="22" data-role="child" data-entity="Notifications" data-min="0" data-max="N" d="M2600,1208 L2600,1344"/>
+<path data-type="connector" data-rel="22" data-role="parent" data-entity="Users" data-min="0" data-max="1" d="M2664,1184 L2728,1184 L2728,808 L2664,808 L2664,760"/>
+<path data-type="connector" data-rel="3" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1832,568 L1672,568 L1672,680"/>
+<path data-type="connector" data-rel="3" data-role="child" data-entity="Customers" data-min="0" data-max="N" d="M1896,536 L1896,488 L2096,488 L2096,440"/>
+<path data-type="connector" data-rel="36" data-role="child" data-entity="RepairRequests" data-min="0" data-max="N" d="M2072,920 L2072,952 L2024,952 L2024,1040 L2072,1040"/>
+<path data-type="connector" data-rel="36" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M2072,856 L2072,832 L2013,832 A5,5.5 0 0 0 2003,832 L1768,832 L1768,760 L1712,760"/>
+<path data-type="connector" data-rel="17" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1032,888 L1059,888 A5,5.5 0 0 1 1069,888 L1088,888 L1088,1080 L1099,1080 A5,5.5 0 0 1 1109,1080 L1176,1080"/>
+<path data-type="connector" data-rel="17" data-role="parent" data-entity="Vehicles" data-min="1" data-max="1" d="M976,856 L976,808 L901,808 A5,5.5 0 0 0 891,808 L768,808 L768,760"/>
+<path data-type="connector" data-rel="35" data-role="parent" data-entity="Users" data-min="1" data-max="1" d="M2432,808 L2536,808 L2536,760"/>
+<path data-type="connector" data-rel="35" data-role="child" data-entity="RepairRequests" data-min="0" data-max="N" d="M2336,808 L2296,808 L2296,1128 L2232,1128 L2232,1080"/>
+<path data-type="connector" data-rel="18" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M976,600 L976,688 L1104,688 L1104,696 L1152,696"/>
+<path data-type="connector" data-rel="18" data-role="child" data-entity="MaintenanceRecords" data-min="0" data-max="N" d="M976,536 L976,424 L800,424"/>
+<path data-type="connector" data-rel="24" data-role="child" data-entity="DriverAssignments" data-min="0" data-max="N" d="M1992,888 L2008,888 L2008,808 L2080,808 L2080,760"/>
+<path data-type="connector" data-rel="24" data-role="parent" data-entity="Bookings" data-min="1" data-max="1" d="M1848,888 L1832,888 L1832,1016 L1688,1016"/>
+<path data-type="connector" data-rel="19" data-role="parent" data-entity="Vehicles" data-min="1" data-max="1" d="M752,576 L872,576 L872,720 L784,720"/>
+<path data-type="connector" data-rel="19" data-role="child" data-entity="MaintenanceRecords" data-min="0" data-max="N" d="M704,544 L704,440"/>
+<path data-type="connector" data-rel="32" data-role="child" data-entity="Inspections" data-min="0" data-max="N" d="M544,896 L576,896 L576,1040 L624,1040"/>
+<path data-type="connector" data-rel="32" data-role="parent" data-entity="WorkOrders" data-min="0" data-max="1" d="M416,896 L320,896 L320,760"/>
+<path data-type="connector" data-rel="1" data-role="child" data-entity="Users" data-min="0" data-max="1" d="M2448,576 L2472,576 L2472,720 L2520,720"/>
+<path data-type="connector" data-rel="1" data-role="parent" data-entity="Customers" data-min="0" data-max="1" d="M2320,576 L2224,576 L2224,440"/>
+<path data-type="connector" data-rel="26" data-role="parent" data-entity="DriverAssignments" data-min="0" data-max="1" d="M2320,896 L2301,896 A5,5.5 0 0 0 2291,896 L2240,896 L2240,760"/>
+<path data-type="connector" data-rel="26" data-role="child" data-entity="Incidents" data-min="0" data-max="N" d="M2448,896 L2520,896 L2520,976 L2536,976 L2536,1024"/>
+<path data-type="connector" data-rel="20" data-role="child" data-entity="MaintenanceRecords" data-min="0" data-max="1" d="M560,576 L608,576 L608,440"/>
+<path data-type="connector" data-rel="20" data-role="parent" data-entity="WorkOrders" data-min="0" data-max="1" d="M400,576 L336,576 L336,656 L320,656 L320,704"/>
+<path data-type="connector" data-rel="13" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1328,1216 L1253,1216 A5,5.5 0 0 0 1243,1216 L1176,1216 L1176,1128 L1192,1128 L1192,1096"/>
+<path data-type="connector" data-rel="13" data-role="parent" data-entity="Branches" data-min="0" data-max="1" d="M1376,1248 L1376,1344"/>
+<path data-type="connector" data-rel="25" data-role="parent" data-entity="Employees" data-min="1" data-max="1" d="M1824,784 L1784,784 L1784,736 L1712,736"/>
+<path data-type="connector" data-rel="25" data-role="child" data-entity="DriverAssignments" data-min="0" data-max="N" d="M1952,784 L2016,784 L2016,744 L2064,744"/>
+<path data-type="connector" data-rel="5" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1016,736 L1152,736"/>
+<path data-type="connector" data-rel="5" data-role="child" data-entity="Vehicles" data-min="0" data-max="N" d="M920,736 L901,736 A5,5.5 0 0 0 891,736 L832,736 L832,744 L784,744"/>
+<path data-type="connector" data-rel="16" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1552,1216 L1568,1216 L1568,1096"/>
+<path data-type="connector" data-rel="16" data-role="parent" data-entity="Branches" data-min="0" data-max="1" d="M1456,1216 L1440,1216 L1440,1344"/>
+<path data-type="connector" data-rel="33" data-role="parent" data-entity="Bookings" data-min="0" data-max="1" d="M1824,1056 L1688,1056"/>
+<path data-type="connector" data-rel="33" data-role="child" data-entity="RepairRequests" data-min="0" data-max="N" d="M1936,1056 L2024,1056 L2024,1064 L2072,1064"/>
+<path data-type="connector" data-rel="15" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1752,856 L1752,824 L1696,824 L1696,776"/>
+<path data-type="connector" data-rel="15" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1688,888 L1672,888 L1672,1000"/>
+<path data-type="connector" data-rel="29" data-role="child" data-entity="Inspections" data-min="0" data-max="N" d="M912,1056 L893,1056 A5,5.5 0 0 0 883,1056 L869,1056 A5,5.5 0 0 0 859,1056 L784,1056"/>
+<path data-type="connector" data-rel="29" data-role="parent" data-entity="Bookings" data-min="0" data-max="1" d="M1040,1056 L1059,1056 A5,5.5 0 0 1 1069,1056 L1083,1056 A5,5.5 0 0 1 1093,1056 L1099,1056 A5,5.5 0 0 1 1109,1056 L1176,1056"/>
+<path data-type="connector" data-rel="23" data-role="parent" data-entity="Employees" data-min="1" data-max="1" d="M1824,704 L1712,704"/>
+<path data-type="connector" data-rel="23" data-role="child" data-entity="DriverAssignments" data-min="0" data-max="N" d="M1952,704 L2016,704 L2016,720 L2064,720"/>
+<path data-type="connector" data-rel="2" data-role="child" data-entity="Users" data-min="0" data-max="N" d="M2600,600 L2600,704"/>
+<path data-type="connector" data-rel="2" data-role="parent" data-entity="Roles" data-min="1" data-max="1" d="M2600,552 L2600,440"/>
+<path data-type="connector" data-rel="38" data-role="parent" data-entity="Parts" data-min="1" data-max="1" d="M256,1240 L256,1344"/>
+<path data-type="connector" data-rel="38" data-role="child" data-entity="WorkOrderParts" data-min="0" data-max="N" d="M256,1192 L256,1080"/>
+<path data-type="connector" data-rel="28" data-role="child" data-entity="Incidents" data-min="0" data-max="N" d="M2600,928 L2600,1024"/>
+<path data-type="connector" data-rel="28" data-role="parent" data-entity="Users" data-min="1" data-max="1" d="M2600,864 L2600,760"/>
+<path data-type="connector" data-rel="31" data-role="child" data-entity="Inspections" data-min="0" data-max="N" d="M704,928 L704,1024"/>
+<path data-type="connector" data-rel="31" data-role="parent" data-entity="Vehicles" data-min="1" data-max="1" d="M704,864 L704,760"/>
+<path data-type="connector" data-rel="39" data-role="child" data-entity="WorkOrderParts" data-min="0" data-max="N" d="M256,928 L256,1024"/>
+<path data-type="connector" data-rel="39" data-role="parent" data-entity="WorkOrders" data-min="1" data-max="1" d="M256,864 L256,760"/>
+<path data-type="connector" data-rel="41" data-role="child" data-entity="WorkOrders" data-min="0" data-max="N" d="M256,608 L256,704"/>
+<path data-type="connector" data-rel="41" data-role="parent" data-entity="ServiceProviders" data-min="0" data-max="1" d="M256,544 L256,440"/>
+<path data-type="connector" data-rel="9" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1176,864 L1176,776"/>
+<path data-type="connector" data-rel="9" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1176,912 L1176,952 L1192,952 L1192,1000"/>
+<path data-type="connector" data-rel="43" data-role="parent" data-entity="Vehicles" data-min="1" data-max="1" d="M528,736 L624,736"/>
+<path data-type="connector" data-rel="43" data-role="child" data-entity="WorkOrders" data-min="0" data-max="N" d="M432,736 L336,736"/>
+<path data-type="connector" data-rel="10" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1296,864 L1296,776"/>
+<path data-type="connector" data-rel="10" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1296,912 L1296,1000"/>
+<path data-type="connector" data-rel="11" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1432,856 L1432,776"/>
+<path data-type="connector" data-rel="11" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1432,920 L1432,1000"/>
+<path data-type="connector" data-rel="14" data-role="parent" data-entity="Employees" data-min="0" data-max="1" d="M1592,856 L1592,776"/>
+<path data-type="connector" data-rel="14" data-role="child" data-entity="Bookings" data-min="0" data-max="N" d="M1592,920 L1592,1000"/>
+<path data-type="connector" data-rel="34" data-role="parent" data-entity="Incidents" data-min="0" data-max="1" d="M2448,1056 L2467,1056 A5,5.5 0 0 1 2477,1056 L2520,1056"/>
+<path data-type="connector" data-rel="34" data-role="child" data-entity="RepairRequests" data-min="0" data-max="N" d="M2320,1056 L2301,1056 A5,5.5 0 0 0 2291,1056 L2248,1056"/>
+</g>
+<g id="entities">
+<g data-type="entity" data-name="ServiceProviders"><rect x="176" y="384" width="176" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="264" y="417" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">ServiceProviders</text></g>
+<g data-type="entity" data-name="MaintenanceRecords"><rect x="592" y="384" width="208" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="696" y="417" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">MaintenanceRecords</text></g>
+<g data-type="entity" data-name="Customers"><rect x="2080" y="384" width="160" height="56" fill="#FCF1DE" stroke="#A87A22" stroke-width="1.8"/><text x="2160" y="417" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Customers</text></g>
+<g data-type="entity" data-name="Roles"><rect x="2520" y="384" width="160" height="56" fill="#E6EEF9" stroke="#46689C" stroke-width="1.8"/><text x="2600" y="417" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Roles</text></g>
+<g data-type="entity" data-name="WorkOrders"><rect x="176" y="704" width="160" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="256" y="737" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">WorkOrders</text></g>
+<g data-type="entity" data-name="Vehicles"><rect x="624" y="704" width="160" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="704" y="737" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Vehicles</text></g>
+<g data-type="entity" data-name="Employees"><rect x="1152" y="680" width="560" height="96" fill="#EEE8F7" stroke="#6E54A0" stroke-width="1.8"/><text x="1432" y="733" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Employees</text></g>
+<g data-type="entity" data-name="DriverAssignments"><rect x="2064" y="704" width="192" height="56" fill="#E1F2F2" stroke="#2D7E80" stroke-width="1.8"/><text x="2160" y="737" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">DriverAssignments</text></g>
+<g data-type="entity" data-name="Users"><rect x="2520" y="704" width="160" height="56" fill="#E6EEF9" stroke="#46689C" stroke-width="1.8"/><text x="2600" y="737" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Users</text></g>
+<g data-type="entity" data-name="WorkOrderParts"><rect x="176" y="1024" width="176" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="264" y="1057" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">WorkOrderParts</text></g>
+<g data-type="entity" data-name="Inspections"><rect x="624" y="1024" width="160" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="704" y="1057" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Inspections</text></g>
+<g data-type="entity" data-name="Bookings"><rect x="1176" y="1000" width="512" height="96" fill="#FCF1DE" stroke="#A87A22" stroke-width="1.8"/><text x="1432" y="1053" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Bookings</text></g>
+<g data-type="entity" data-name="RepairRequests"><rect x="2072" y="1024" width="176" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="2160" y="1057" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">RepairRequests</text></g>
+<g data-type="entity" data-name="Incidents"><rect x="2520" y="1024" width="160" height="56" fill="#E1F2F2" stroke="#2D7E80" stroke-width="1.8"/><text x="2600" y="1057" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Incidents</text></g>
+<g data-type="entity" data-name="Parts"><rect x="176" y="1344" width="160" height="56" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.8"/><text x="256" y="1377" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Parts</text></g>
+<g data-type="entity" data-name="Branches"><rect x="1352" y="1344" width="160" height="56" fill="#EEE8F7" stroke="#6E54A0" stroke-width="1.8"/><text x="1432" y="1377" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Branches</text></g>
+<g data-type="entity" data-name="Notifications"><rect x="2520" y="1344" width="160" height="56" fill="#FCF1DE" stroke="#A87A22" stroke-width="1.8"/><text x="2600" y="1377" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">Notifications</text></g>
+</g>
+<g id="relationships">
+<g data-type="relationship" data-rel="1" data-parent="Customers" data-child="Users" data-fk="Users.customerId -&gt; Customers.id"><polygon points="2320,576 2384,552 2448,576 2384,600" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2384" y="580" font-size="11" text-anchor="middle" fill="#111">owns account</text></g>
+<g data-type="relationship" data-rel="2" data-parent="Roles" data-child="Users" data-fk="Users.roleId -&gt; Roles.id"><polygon points="2536,576 2600,552 2664,576 2600,600" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2600" y="580" font-size="11" text-anchor="middle" fill="#111">assigned role</text></g>
+<g data-type="relationship" data-rel="3" data-parent="Employees" data-child="Customers" data-fk="Customers.verifiedByEmployeeId -&gt; Employees.id"><polygon points="1832,568 1896,536 1960,568 1896,600" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1896" y="565" font-size="11" text-anchor="middle" fill="#111">verifies</text><text x="1896" y="579" font-size="11" text-anchor="middle" fill="#111">customer</text></g>
+<g data-type="relationship" data-rel="4" data-parent="Branches" data-child="Vehicles" data-fk="Vehicles.branchId -&gt; Branches.id"><polygon points="1056,1360 1104,1328 1152,1360 1104,1392" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1104" y="1357" font-size="11" text-anchor="middle" fill="#111">houses</text><text x="1104" y="1371" font-size="11" text-anchor="middle" fill="#111">vehicle</text></g>
+<g data-type="relationship" data-rel="5" data-parent="Employees" data-child="Vehicles" data-fk="Vehicles.fitnessClearedByEmployeeId -&gt; Employees.id"><polygon points="920,736 968,704 1016,736 968,768" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="968" y="733" font-size="11" text-anchor="middle" fill="#111">clears</text><text x="968" y="747" font-size="11" text-anchor="middle" fill="#111">fitness</text></g>
+<g data-type="relationship" data-rel="6" data-parent="Branches" data-child="Employees" data-fk="Employees.branchId -&gt; Branches.id"><polygon points="1200,1168 1248,1144 1296,1168 1248,1192" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1248" y="1172" font-size="11" text-anchor="middle" fill="#111">employs</text></g>
+<g data-type="relationship" data-rel="7" data-parent="Roles" data-child="Employees" data-fk="Employees.roleId -&gt; Roles.id"><polygon points="2064,568 2112,544 2160,568 2112,592" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2112" y="572" font-size="11" text-anchor="middle" fill="#111">staff role</text></g>
+<g data-type="relationship" data-rel="8" data-parent="Users" data-child="Employees" data-fk="Employees.userId -&gt; Users.id"><polygon points="2304,720 2376,696 2448,720 2376,744" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2376" y="724" font-size="11" text-anchor="middle" fill="#111">identifies staff</text></g>
+<g data-type="relationship" data-rel="9" data-parent="Employees" data-child="Bookings" data-fk="Bookings.approvedByEmployeeId -&gt; Employees.id"><polygon points="1128,888 1176,864 1224,888 1176,912" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1176" y="892" font-size="11" text-anchor="middle" fill="#111">approves</text></g>
+<g data-type="relationship" data-rel="10" data-parent="Employees" data-child="Bookings" data-fk="Bookings.cancelledByEmployeeId -&gt; Employees.id"><polygon points="1256,888 1296,864 1336,888 1296,912" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1296" y="892" font-size="11" text-anchor="middle" fill="#111">cancels</text></g>
+<g data-type="relationship" data-rel="11" data-parent="Employees" data-child="Bookings" data-fk="Bookings.checkoutByEmployeeId -&gt; Employees.id"><polygon points="1368,888 1432,856 1496,888 1432,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1432" y="885" font-size="11" text-anchor="middle" fill="#111">authorizes</text><text x="1432" y="899" font-size="11" text-anchor="middle" fill="#111">checkout</text></g>
+<g data-type="relationship" data-rel="12" data-parent="Customers" data-child="Bookings" data-fk="Bookings.customerId -&gt; Customers.id"><polygon points="1464,424 1520,392 1576,424 1520,456" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1520" y="421" font-size="11" text-anchor="middle" fill="#111">makes</text><text x="1520" y="435" font-size="11" text-anchor="middle" fill="#111">booking</text></g>
+<g data-type="relationship" data-rel="13" data-parent="Branches" data-child="Bookings" data-fk="Bookings.pickupBranchId -&gt; Branches.id"><polygon points="1328,1216 1376,1184 1424,1216 1376,1248" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1376" y="1213" font-size="11" text-anchor="middle" fill="#111">pickup</text><text x="1376" y="1227" font-size="11" text-anchor="middle" fill="#111">branch</text></g>
+<g data-type="relationship" data-rel="14" data-parent="Employees" data-child="Bookings" data-fk="Bookings.processedById -&gt; Employees.id"><polygon points="1528,888 1592,856 1656,888 1592,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1592" y="885" font-size="11" text-anchor="middle" fill="#111">processes</text><text x="1592" y="899" font-size="11" text-anchor="middle" fill="#111">booking</text></g>
+<g data-type="relationship" data-rel="15" data-parent="Employees" data-child="Bookings" data-fk="Bookings.returnAuthorizedByEmployeeId -&gt; Employees.id"><polygon points="1688,888 1752,856 1816,888 1752,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1752" y="885" font-size="11" text-anchor="middle" fill="#111">authorizes</text><text x="1752" y="899" font-size="11" text-anchor="middle" fill="#111">return</text></g>
+<g data-type="relationship" data-rel="16" data-parent="Branches" data-child="Bookings" data-fk="Bookings.returnBranchId -&gt; Branches.id"><polygon points="1456,1216 1504,1184 1552,1216 1504,1248" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1504" y="1213" font-size="11" text-anchor="middle" fill="#111">return</text><text x="1504" y="1227" font-size="11" text-anchor="middle" fill="#111">branch</text></g>
+<g data-type="relationship" data-rel="17" data-parent="Vehicles" data-child="Bookings" data-fk="Bookings.vehicleId -&gt; Vehicles.id"><polygon points="920,888 976,856 1032,888 976,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="976" y="885" font-size="11" text-anchor="middle" fill="#111">reserves</text><text x="976" y="899" font-size="11" text-anchor="middle" fill="#111">vehicle</text></g>
+<g data-type="relationship" data-rel="18" data-parent="Employees" data-child="MaintenanceRecords" data-fk="MaintenanceRecords.clearedByEmployeeId -&gt; Employees.id"><polygon points="928,568 976,536 1024,568 976,600" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="976" y="565" font-size="11" text-anchor="middle" fill="#111">clears</text><text x="976" y="579" font-size="11" text-anchor="middle" fill="#111">service</text></g>
+<g data-type="relationship" data-rel="19" data-parent="Vehicles" data-child="MaintenanceRecords" data-fk="MaintenanceRecords.vehicleId -&gt; Vehicles.id"><polygon points="656,576 704,544 752,576 704,608" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="704" y="573" font-size="11" text-anchor="middle" fill="#111">service</text><text x="704" y="587" font-size="11" text-anchor="middle" fill="#111">history</text></g>
+<g data-type="relationship" data-rel="20" data-parent="WorkOrders" data-child="MaintenanceRecords" data-fk="MaintenanceRecords.workOrderId -&gt; WorkOrders.id"><polygon points="400,576 480,536 560,576 480,616" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="480" y="573" font-size="11" text-anchor="middle" fill="#111">records</text><text x="480" y="587" font-size="11" text-anchor="middle" fill="#111">completed work</text></g>
+<g data-type="relationship" data-rel="21" data-parent="Bookings" data-child="Notifications" data-fk="Notifications.bookingId -&gt; Bookings.id"><polygon points="2016,1360 2080,1336 2144,1360 2080,1384" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2080" y="1364" font-size="11" text-anchor="middle" fill="#111">booking alert</text></g>
+<g data-type="relationship" data-rel="22" data-parent="Users" data-child="Notifications" data-fk="Notifications.userId -&gt; Users.id"><polygon points="2536,1184 2600,1160 2664,1184 2600,1208" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2600" y="1188" font-size="11" text-anchor="middle" fill="#111">receives alert</text></g>
+<g data-type="relationship" data-rel="23" data-parent="Employees" data-child="DriverAssignments" data-fk="DriverAssignments.assignedByEmployeeId -&gt; Employees.id"><polygon points="1824,704 1888,680 1952,704 1888,728" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1888" y="708" font-size="11" text-anchor="middle" fill="#111">allocates trip</text></g>
+<g data-type="relationship" data-rel="24" data-parent="Bookings" data-child="DriverAssignments" data-fk="DriverAssignments.bookingId -&gt; Bookings.id"><polygon points="1848,888 1920,864 1992,888 1920,912" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1920" y="892" font-size="11" text-anchor="middle" fill="#111">trip assignment</text></g>
+<g data-type="relationship" data-rel="25" data-parent="Employees" data-child="DriverAssignments" data-fk="DriverAssignments.driverEmployeeId -&gt; Employees.id"><polygon points="1824,784 1888,760 1952,784 1888,808" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1888" y="788" font-size="11" text-anchor="middle" fill="#111">executes trip</text></g>
+<g data-type="relationship" data-rel="26" data-parent="DriverAssignments" data-child="Incidents" data-fk="Incidents.driverAssignmentId -&gt; DriverAssignments.id"><polygon points="2320,896 2384,872 2448,896 2384,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2384" y="900" font-size="11" text-anchor="middle" fill="#111">trip incident</text></g>
+<g data-type="relationship" data-rel="27" data-parent="Bookings" data-child="Incidents" data-fk="Incidents.bookingId -&gt; Bookings.id"><polygon points="1912,1144 1968,1112 2024,1144 1968,1176" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1968" y="1141" font-size="11" text-anchor="middle" fill="#111">booking</text><text x="1968" y="1155" font-size="11" text-anchor="middle" fill="#111">incident</text></g>
+<g data-type="relationship" data-rel="28" data-parent="Users" data-child="Incidents" data-fk="Incidents.reportedByUserId -&gt; Users.id"><polygon points="2544,896 2600,864 2656,896 2600,928" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2600" y="893" font-size="11" text-anchor="middle" fill="#111">reports</text><text x="2600" y="907" font-size="11" text-anchor="middle" fill="#111">incident</text></g>
+<g data-type="relationship" data-rel="29" data-parent="Bookings" data-child="Inspections" data-fk="Inspections.bookingId -&gt; Bookings.id"><polygon points="912,1056 976,1024 1040,1056 976,1088" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="976" y="1053" font-size="11" text-anchor="middle" fill="#111">rental</text><text x="976" y="1067" font-size="11" text-anchor="middle" fill="#111">inspection</text></g>
+<g data-type="relationship" data-rel="30" data-parent="Employees" data-child="Inspections" data-fk="Inspections.inspectorEmployeeId -&gt; Employees.id"><polygon points="920,1144 968,1120 1016,1144 968,1168" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="968" y="1148" font-size="11" text-anchor="middle" fill="#111">inspects</text></g>
+<g data-type="relationship" data-rel="31" data-parent="Vehicles" data-child="Inspections" data-fk="Inspections.vehicleId -&gt; Vehicles.id"><polygon points="640,896 704,864 768,896 704,928" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="704" y="893" font-size="11" text-anchor="middle" fill="#111">vehicle</text><text x="704" y="907" font-size="11" text-anchor="middle" fill="#111">inspection</text></g>
+<g data-type="relationship" data-rel="32" data-parent="WorkOrders" data-child="Inspections" data-fk="Inspections.workOrderId -&gt; WorkOrders.id"><polygon points="416,896 480,864 544,896 480,928" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="480" y="893" font-size="11" text-anchor="middle" fill="#111">service</text><text x="480" y="907" font-size="11" text-anchor="middle" fill="#111">inspection</text></g>
+<g data-type="relationship" data-rel="33" data-parent="Bookings" data-child="RepairRequests" data-fk="RepairRequests.bookingId -&gt; Bookings.id"><polygon points="1824,1056 1880,1032 1936,1056 1880,1080" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1880" y="1060" font-size="11" text-anchor="middle" fill="#111">rental fault</text></g>
+<g data-type="relationship" data-rel="34" data-parent="Incidents" data-child="RepairRequests" data-fk="RepairRequests.incidentId -&gt; Incidents.id"><polygon points="2320,1056 2384,1032 2448,1056 2384,1080" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2384" y="1060" font-size="11" text-anchor="middle" fill="#111">incident fault</text></g>
+<g data-type="relationship" data-rel="35" data-parent="Users" data-child="RepairRequests" data-fk="RepairRequests.reportedByUserId -&gt; Users.id"><polygon points="2336,808 2384,776 2432,808 2384,840" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2384" y="805" font-size="11" text-anchor="middle" fill="#111">reports</text><text x="2384" y="819" font-size="11" text-anchor="middle" fill="#111">fault</text></g>
+<g data-type="relationship" data-rel="36" data-parent="Employees" data-child="RepairRequests" data-fk="RepairRequests.triagedByEmployeeId -&gt; Employees.id"><polygon points="2024,888 2072,856 2120,888 2072,920" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="2072" y="885" font-size="11" text-anchor="middle" fill="#111">triages</text><text x="2072" y="899" font-size="11" text-anchor="middle" fill="#111">fault</text></g>
+<g data-type="relationship" data-rel="37" data-parent="Vehicles" data-child="RepairRequests" data-fk="RepairRequests.vehicleId -&gt; Vehicles.id"><polygon points="1736,1144 1784,1112 1832,1144 1784,1176" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1784" y="1141" font-size="11" text-anchor="middle" fill="#111">vehicle</text><text x="1784" y="1155" font-size="11" text-anchor="middle" fill="#111">fault</text></g>
+<g data-type="relationship" data-rel="38" data-parent="Parts" data-child="WorkOrderParts" data-fk="WorkOrderParts.partId -&gt; Parts.id"><polygon points="208,1216 256,1192 304,1216 256,1240" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="256" y="1220" font-size="11" text-anchor="middle" fill="#111">part used</text></g>
+<g data-type="relationship" data-rel="39" data-parent="WorkOrders" data-child="WorkOrderParts" data-fk="WorkOrderParts.workOrderId -&gt; WorkOrders.id"><polygon points="216,896 256,864 296,896 256,928" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="256" y="893" font-size="11" text-anchor="middle" fill="#111">uses</text><text x="256" y="907" font-size="11" text-anchor="middle" fill="#111">parts</text></g>
+<g data-type="relationship" data-rel="40" data-parent="Employees" data-child="WorkOrders" data-fk="WorkOrders.assignedMaintenanceEmployeeId -&gt; Employees.id"><polygon points="1056,600 1120,568 1184,600 1120,632" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1120" y="597" font-size="11" text-anchor="middle" fill="#111">assigned</text><text x="1120" y="611" font-size="11" text-anchor="middle" fill="#111">technician</text></g>
+<g data-type="relationship" data-rel="41" data-parent="ServiceProviders" data-child="WorkOrders" data-fk="WorkOrders.providerId -&gt; ServiceProviders.id"><polygon points="200,576 256,544 312,576 256,608" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="256" y="573" font-size="11" text-anchor="middle" fill="#111">service</text><text x="256" y="587" font-size="11" text-anchor="middle" fill="#111">provider</text></g>
+<g data-type="relationship" data-rel="42" data-parent="RepairRequests" data-child="WorkOrders" data-fk="WorkOrders.repairRequestId -&gt; RepairRequests.id"><polygon points="1216,568 1288,536 1360,568 1288,600" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="1288" y="565" font-size="11" text-anchor="middle" fill="#111">generates</text><text x="1288" y="579" font-size="11" text-anchor="middle" fill="#111">work order</text></g>
+<g data-type="relationship" data-rel="43" data-parent="Vehicles" data-child="WorkOrders" data-fk="WorkOrders.vehicleId -&gt; Vehicles.id"><polygon points="432,736 480,704 528,736 480,768" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/><text x="480" y="733" font-size="11" text-anchor="middle" fill="#111">vehicle</text><text x="480" y="747" font-size="11" text-anchor="middle" fill="#111">service</text></g>
+</g>
+<g id="attributes">
+<g data-type="attribute" data-entity="Users" data-name="id" data-pk="1"><ellipse cx="2758" cy="694" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2758" y="698" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2752.2" y1="700.6" x2="2763.8" y2="700.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Users" data-name="username" data-pk="0"><ellipse cx="2758" cy="732" rx="44" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2758" y="736" font-size="11" text-anchor="middle" fill="#111">username</text></g>
+<g data-type="attribute" data-entity="Users" data-name="email" data-pk="0"><ellipse cx="2758" cy="770" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2758" y="774" font-size="11" text-anchor="middle" fill="#111">email</text></g>
+<g data-type="attribute" data-entity="Roles" data-name="id" data-pk="1"><ellipse cx="2562" cy="338" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2562" y="342" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2556.2" y1="344.6" x2="2567.8" y2="344.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Roles" data-name="name" data-pk="0"><ellipse cx="2626" cy="338" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2626" y="342" font-size="11" text-anchor="middle" fill="#111">name</text></g>
+<g data-type="attribute" data-entity="Branches" data-name="id" data-pk="1"><ellipse cx="1364" cy="1446" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1364" y="1450" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="1358.2" y1="1452.6" x2="1369.8" y2="1452.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Branches" data-name="name" data-pk="0"><ellipse cx="1428" cy="1446" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1428" y="1450" font-size="11" text-anchor="middle" fill="#111">name</text></g>
+<g data-type="attribute" data-entity="Branches" data-name="city" data-pk="0"><ellipse cx="1496" cy="1446" rx="24" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1496" y="1450" font-size="11" text-anchor="middle" fill="#111">city</text></g>
+<g data-type="attribute" data-entity="Customers" data-name="id" data-pk="1"><ellipse cx="2084" cy="338" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2084" y="342" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2078.2" y1="344.6" x2="2089.8" y2="344.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Customers" data-name="fullName" data-pk="0"><ellipse cx="2156" cy="338" rx="40" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2156" y="342" font-size="11" text-anchor="middle" fill="#111">fullName</text></g>
+<g data-type="attribute" data-entity="Customers" data-name="cnic" data-pk="0"><ellipse cx="2232" cy="338" rx="24" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2232" y="342" font-size="11" text-anchor="middle" fill="#111">cnic</text></g>
+<g data-type="attribute" data-entity="Vehicles" data-name="id" data-pk="1"><ellipse cx="564" cy="658" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="564" y="662" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="558.2" y1="664.6" x2="569.8" y2="664.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Vehicles" data-name="registrationNumber" data-pk="0"><ellipse cx="672" cy="658" rx="76" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="672" y="662" font-size="11" text-anchor="middle" fill="#111">registrationNumber</text></g>
+<g data-type="attribute" data-entity="Vehicles" data-name="fitnessStatus" data-pk="0"><ellipse cx="812" cy="658" rx="52" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="812" y="662" font-size="11" text-anchor="middle" fill="#111">fitnessStatus</text></g>
+<g data-type="attribute" data-entity="Employees" data-name="id" data-pk="1"><ellipse cx="1320" cy="634" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1320" y="638" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="1314.2" y1="640.6" x2="1325.8" y2="640.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Employees" data-name="fullName" data-pk="0"><ellipse cx="1392" cy="634" rx="40" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1392" y="638" font-size="11" text-anchor="middle" fill="#111">fullName</text></g>
+<g data-type="attribute" data-entity="Employees" data-name="employeeType" data-pk="0"><ellipse cx="1504" cy="634" rx="60" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1504" y="638" font-size="11" text-anchor="middle" fill="#111">employeeType</text></g>
+<g data-type="attribute" data-entity="Bookings" data-name="id" data-pk="1"><ellipse cx="1332" cy="1142" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1332" y="1146" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="1326.2" y1="1148.6" x2="1337.8" y2="1148.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Bookings" data-name="bookingCode" data-pk="0"><ellipse cx="1420" cy="1142" rx="56" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1420" y="1146" font-size="11" text-anchor="middle" fill="#111">bookingCode</text></g>
+<g data-type="attribute" data-entity="Bookings" data-name="status" data-pk="0"><ellipse cx="1520" cy="1142" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="1520" y="1146" font-size="11" text-anchor="middle" fill="#111">status</text></g>
+<g data-type="attribute" data-entity="MaintenanceRecords" data-name="id" data-pk="1"><ellipse cx="588" cy="338" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="588" y="342" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="582.2" y1="344.6" x2="593.8" y2="344.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="MaintenanceRecords" data-name="maintenanceType" data-pk="0"><ellipse cx="688" cy="338" rx="68" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="688" y="342" font-size="11" text-anchor="middle" fill="#111">maintenanceType</text></g>
+<g data-type="attribute" data-entity="MaintenanceRecords" data-name="cost" data-pk="0"><ellipse cx="796" cy="338" rx="28" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="796" y="342" font-size="11" text-anchor="middle" fill="#111">cost</text></g>
+<g data-type="attribute" data-entity="Notifications" data-name="id" data-pk="1"><ellipse cx="2570" cy="1446" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2570" y="1450" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2564.2" y1="1452.6" x2="2575.8" y2="1452.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Notifications" data-name="title" data-pk="0"><ellipse cx="2626" cy="1446" rx="24" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2626" y="1450" font-size="11" text-anchor="middle" fill="#111">title</text></g>
+<g data-type="attribute" data-entity="DriverAssignments" data-name="id" data-pk="1"><ellipse cx="2064" cy="658" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2064" y="662" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2058.2" y1="664.6" x2="2069.8" y2="664.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="DriverAssignments" data-name="status" data-pk="0"><ellipse cx="2128" cy="658" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2128" y="662" font-size="11" text-anchor="middle" fill="#111">status</text></g>
+<g data-type="attribute" data-entity="DriverAssignments" data-name="plannedStart" data-pk="0"><ellipse cx="2224" cy="658" rx="52" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2224" y="662" font-size="11" text-anchor="middle" fill="#111">plannedStart</text></g>
+<g data-type="attribute" data-entity="Incidents" data-name="id" data-pk="1"><ellipse cx="2520" cy="1126" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2520" y="1130" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2514.2" y1="1132.6" x2="2525.8" y2="1132.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Incidents" data-name="type" data-pk="0"><ellipse cx="2580" cy="1126" rx="28" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2580" y="1130" font-size="11" text-anchor="middle" fill="#111">type</text></g>
+<g data-type="attribute" data-entity="Incidents" data-name="severity" data-pk="0"><ellipse cx="2660" cy="1126" rx="40" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2660" y="1130" font-size="11" text-anchor="middle" fill="#111">severity</text></g>
+<g data-type="attribute" data-entity="Inspections" data-name="id" data-pk="1"><ellipse cx="572" cy="1126" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="572" y="1130" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="566.2" y1="1132.6" x2="577.8" y2="1132.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Inspections" data-name="inspectionType" data-pk="0"><ellipse cx="664" cy="1126" rx="60" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="664" y="1130" font-size="11" text-anchor="middle" fill="#111">inspectionType</text></g>
+<g data-type="attribute" data-entity="Inspections" data-name="conditionResult" data-pk="0"><ellipse cx="796" cy="1126" rx="60" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="796" y="1130" font-size="11" text-anchor="middle" fill="#111">conditionResult</text></g>
+<g data-type="attribute" data-entity="Parts" data-name="id" data-pk="1"><ellipse cx="188" cy="1446" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="188" y="1450" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="182.2" y1="1452.6" x2="193.8" y2="1452.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="Parts" data-name="sku" data-pk="0"><ellipse cx="244" cy="1446" rx="24" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="244" y="1450" font-size="11" text-anchor="middle" fill="#111">sku</text></g>
+<g data-type="attribute" data-entity="Parts" data-name="name" data-pk="0"><ellipse cx="312" cy="1446" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="312" y="1450" font-size="11" text-anchor="middle" fill="#111">name</text></g>
+<g data-type="attribute" data-entity="RepairRequests" data-name="id" data-pk="1"><ellipse cx="2080" cy="978" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2080" y="982" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="2074.2" y1="984.6" x2="2085.8" y2="984.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="RepairRequests" data-name="priority" data-pk="0"><ellipse cx="2148" cy="978" rx="36" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2148" y="982" font-size="11" text-anchor="middle" fill="#111">priority</text></g>
+<g data-type="attribute" data-entity="RepairRequests" data-name="status" data-pk="0"><ellipse cx="2228" cy="978" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="2228" y="982" font-size="11" text-anchor="middle" fill="#111">status</text></g>
+<g data-type="attribute" data-entity="ServiceProviders" data-name="id" data-pk="1"><ellipse cx="226" cy="338" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="226" y="342" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="220.2" y1="344.6" x2="231.8" y2="344.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="ServiceProviders" data-name="name" data-pk="0"><ellipse cx="290" cy="338" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="290" y="342" font-size="11" text-anchor="middle" fill="#111">name</text></g>
+<g data-type="attribute" data-entity="WorkOrderParts" data-name="workOrderId" data-pk="1"><ellipse cx="442" cy="1014" rx="52" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="442" y="1018" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">workOrderId</text><line data-type="pk-underline" x1="403" y1="1020.6" x2="481" y2="1020.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="WorkOrderParts" data-name="partId" data-pk="1"><ellipse cx="442" cy="1052" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="442" y="1056" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">partId</text><line data-type="pk-underline" x1="423" y1="1058.6" x2="461" y2="1058.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="WorkOrderParts" data-name="quantityUsed" data-pk="0"><ellipse cx="442" cy="1090" rx="56" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="442" y="1094" font-size="11" text-anchor="middle" fill="#111">quantityUsed</text></g>
+<g data-type="attribute" data-entity="WorkOrders" data-name="id" data-pk="1"><ellipse cx="98" cy="694" rx="20" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="98" y="698" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">id</text><line data-type="pk-underline" x1="92.2" y1="700.6" x2="103.8" y2="700.6" stroke="#111" stroke-width="1.1"/></g>
+<g data-type="attribute" data-entity="WorkOrders" data-name="status" data-pk="0"><ellipse cx="98" cy="732" rx="32" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="98" y="736" font-size="11" text-anchor="middle" fill="#111">status</text></g>
+<g data-type="attribute" data-entity="WorkOrders" data-name="laborCost" data-pk="0"><ellipse cx="98" cy="770" rx="44" ry="15" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="1.15"/><text x="98" y="774" font-size="11" text-anchor="middle" fill="#111">laborCost</text></g>
+</g>
+<g id="cardinality">
+<circle data-type="min0" data-rel="42" data-role="child" cx="192" cy="697" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="202" y="692.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="42" data-role="child">1</text>
+<circle data-type="min0" data-rel="42" data-role="parent" cx="2208" cy="1087" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2198" y="1100.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="42" data-role="parent">1</text>
+<circle data-type="min0" data-rel="37" data-role="child" cx="2088" cy="1087" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2078" y="1100.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="37" data-role="child">N</text>
+<text x="630" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="37" data-role="parent">1</text>
+<text x="2064" y="418.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="12" data-role="parent">1</text>
+<circle data-type="min0" data-rel="12" data-role="child" cx="1169" cy="1016" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1160" y="1010.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="12" data-role="child">N</text>
+<circle data-type="min0" data-rel="7" data-role="child" cx="1648" cy="673" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1658" y="668.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="7" data-role="child">N</text>
+<text x="2526" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="7" data-role="parent">1</text>
+<text x="2504" y="738.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="8" data-role="parent">1</text>
+<circle data-type="min0" data-rel="8" data-role="child" cx="1696" cy="673" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1706" y="668.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="8" data-role="child">1</text>
+<text x="1336" y="1354.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="4" data-role="parent">1</text>
+<circle data-type="min0" data-rel="4" data-role="child" cx="744" cy="767" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="734" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="4" data-role="child">N</text>
+<text x="1336" y="1378.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="6" data-role="parent">1</text>
+<circle data-type="min0" data-rel="6" data-role="child" cx="1200" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1190" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="6" data-role="child">N</text>
+<text x="1704" y="1094.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="27" data-role="parent">1</text>
+<circle data-type="min0" data-rel="27" data-role="child" cx="2560" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2570" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="27" data-role="child">N</text>
+<circle data-type="min0" data-rel="21" data-role="child" cx="2513" cy="1360" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2504" y="1354.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="21" data-role="child">N</text>
+<circle data-type="min0" data-rel="21" data-role="parent" cx="1672" cy="1103" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1662" y="1116.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="21" data-role="parent">1</text>
+<text x="1210" y="668.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="40" data-role="parent">1</text>
+<circle data-type="min0" data-rel="40" data-role="child" cx="296" cy="697" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="306" y="692.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="40" data-role="child">N</text>
+<circle data-type="min0" data-rel="30" data-role="child" cx="768" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="778" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="30" data-role="child">N</text>
+<text x="1136" y="754.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="30" data-role="parent">1</text>
+<circle data-type="min0" data-rel="22" data-role="child" cx="2600" cy="1337" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2610" y="1332.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="22" data-role="child">N</text>
+<circle data-type="min0" data-rel="22" data-role="parent" cx="2664" cy="767" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2654" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="22" data-role="parent">1</text>
+<circle data-type="min0" data-rel="3" data-role="parent" cx="1672" cy="673" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1682" y="668.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="3" data-role="parent">1</text>
+<circle data-type="min0" data-rel="3" data-role="child" cx="2096" cy="447" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2086" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="3" data-role="child">N</text>
+<circle data-type="min0" data-rel="36" data-role="child" cx="2065" cy="1040" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2056" y="1034.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="36" data-role="child">N</text>
+<circle data-type="min0" data-rel="36" data-role="parent" cx="1719" cy="760" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1728" y="774.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="36" data-role="parent">1</text>
+<circle data-type="min0" data-rel="17" data-role="child" cx="1169" cy="1080" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1160" y="1074.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="17" data-role="child">N</text>
+<text x="758" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="17" data-role="parent">1</text>
+<text x="2526" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="35" data-role="parent">1</text>
+<circle data-type="min0" data-rel="35" data-role="child" cx="2232" cy="1087" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2222" y="1100.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="35" data-role="child">N</text>
+<circle data-type="min0" data-rel="18" data-role="parent" cx="1145" cy="696" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1136" y="690.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="18" data-role="parent">1</text>
+<circle data-type="min0" data-rel="18" data-role="child" cx="807" cy="424" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="816" y="438.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="18" data-role="child">N</text>
+<circle data-type="min0" data-rel="24" data-role="child" cx="2080" cy="767" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2070" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="24" data-role="child">N</text>
+<text x="1704" y="1030.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="24" data-role="parent">1</text>
+<text x="800" y="734.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="19" data-role="parent">1</text>
+<circle data-type="min0" data-rel="19" data-role="child" cx="704" cy="447" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="694" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="19" data-role="child">N</text>
+<circle data-type="min0" data-rel="32" data-role="child" cx="617" cy="1040" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="608" y="1034.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="32" data-role="child">N</text>
+<circle data-type="min0" data-rel="32" data-role="parent" cx="320" cy="767" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="310" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="32" data-role="parent">1</text>
+<circle data-type="min0" data-rel="1" data-role="child" cx="2513" cy="720" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2504" y="714.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="1" data-role="child">1</text>
+<circle data-type="min0" data-rel="1" data-role="parent" cx="2224" cy="447" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2214" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="1" data-role="parent">1</text>
+<circle data-type="min0" data-rel="26" data-role="parent" cx="2240" cy="767" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2230" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="26" data-role="parent">1</text>
+<circle data-type="min0" data-rel="26" data-role="child" cx="2536" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2546" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="26" data-role="child">N</text>
+<circle data-type="min0" data-rel="20" data-role="child" cx="608" cy="447" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="598" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="20" data-role="child">1</text>
+<circle data-type="min0" data-rel="20" data-role="parent" cx="320" cy="697" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="330" y="692.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="20" data-role="parent">1</text>
+<circle data-type="min0" data-rel="13" data-role="child" cx="1192" cy="1103" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1182" y="1116.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="13" data-role="child">N</text>
+<circle data-type="min0" data-rel="13" data-role="parent" cx="1376" cy="1337" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1386" y="1332.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="13" data-role="parent">1</text>
+<text x="1728" y="750.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="25" data-role="parent">1</text>
+<circle data-type="min0" data-rel="25" data-role="child" cx="2057" cy="744" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2048" y="738.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="25" data-role="child">N</text>
+<circle data-type="min0" data-rel="5" data-role="parent" cx="1145" cy="736" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1136" y="730.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="5" data-role="parent">1</text>
+<circle data-type="min0" data-rel="5" data-role="child" cx="791" cy="744" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="800" y="758.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="5" data-role="child">N</text>
+<circle data-type="min0" data-rel="16" data-role="child" cx="1568" cy="1103" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1558" y="1116.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="16" data-role="child">N</text>
+<circle data-type="min0" data-rel="16" data-role="parent" cx="1440" cy="1337" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1450" y="1332.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="16" data-role="parent">1</text>
+<circle data-type="min0" data-rel="33" data-role="parent" cx="1695" cy="1056" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1704" y="1070.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="33" data-role="parent">1</text>
+<circle data-type="min0" data-rel="33" data-role="child" cx="2065" cy="1064" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2056" y="1058.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="33" data-role="child">N</text>
+<circle data-type="min0" data-rel="15" data-role="parent" cx="1696" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1686" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="15" data-role="parent">1</text>
+<circle data-type="min0" data-rel="15" data-role="child" cx="1672" cy="993" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1682" y="988.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="15" data-role="child">N</text>
+<circle data-type="min0" data-rel="29" data-role="child" cx="791" cy="1056" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="800" y="1070.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="29" data-role="child">N</text>
+<circle data-type="min0" data-rel="29" data-role="parent" cx="1169" cy="1056" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1160" y="1050.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="29" data-role="parent">1</text>
+<text x="1728" y="718.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="23" data-role="parent">1</text>
+<circle data-type="min0" data-rel="23" data-role="child" cx="2057" cy="720" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2048" y="714.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="23" data-role="child">N</text>
+<circle data-type="min0" data-rel="2" data-role="child" cx="2600" cy="697" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2610" y="692.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="2" data-role="child">N</text>
+<text x="2590" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="2" data-role="parent">1</text>
+<text x="266" y="1332.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="38" data-role="parent">1</text>
+<circle data-type="min0" data-rel="38" data-role="child" cx="256" cy="1087" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="246" y="1100.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="38" data-role="child">N</text>
+<circle data-type="min0" data-rel="28" data-role="child" cx="2600" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2610" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="28" data-role="child">N</text>
+<text x="2590" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="28" data-role="parent">1</text>
+<circle data-type="min0" data-rel="31" data-role="child" cx="704" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="714" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="31" data-role="child">N</text>
+<text x="694" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="31" data-role="parent">1</text>
+<circle data-type="min0" data-rel="39" data-role="child" cx="256" cy="1017" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="266" y="1012.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="39" data-role="child">N</text>
+<text x="246" y="780.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="39" data-role="parent">1</text>
+<circle data-type="min0" data-rel="41" data-role="child" cx="256" cy="697" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="266" y="692.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="41" data-role="child">N</text>
+<circle data-type="min0" data-rel="41" data-role="parent" cx="256" cy="447" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="246" y="460.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="41" data-role="parent">1</text>
+<circle data-type="min0" data-rel="9" data-role="parent" cx="1176" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1166" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="9" data-role="parent">1</text>
+<circle data-type="min0" data-rel="9" data-role="child" cx="1192" cy="993" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1202" y="988.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="9" data-role="child">N</text>
+<text x="608" y="730.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="43" data-role="parent">1</text>
+<circle data-type="min0" data-rel="43" data-role="child" cx="343" cy="736" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="352" y="750.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="43" data-role="child">N</text>
+<circle data-type="min0" data-rel="10" data-role="parent" cx="1296" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1286" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="10" data-role="parent">1</text>
+<circle data-type="min0" data-rel="10" data-role="child" cx="1296" cy="993" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1306" y="988.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="10" data-role="child">N</text>
+<circle data-type="min0" data-rel="11" data-role="parent" cx="1432" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1422" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="11" data-role="parent">1</text>
+<circle data-type="min0" data-rel="11" data-role="child" cx="1432" cy="993" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1442" y="988.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="11" data-role="child">N</text>
+<circle data-type="min0" data-rel="14" data-role="parent" cx="1592" cy="783" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1582" y="796.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="14" data-role="parent">1</text>
+<circle data-type="min0" data-rel="14" data-role="child" cx="1592" cy="993" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="1602" y="988.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="14" data-role="child">N</text>
+<circle data-type="min0" data-rel="34" data-role="parent" cx="2513" cy="1056" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2504" y="1050.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="34" data-role="parent">1</text>
+<circle data-type="min0" data-rel="34" data-role="child" cx="2255" cy="1056" r="4.2" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.35"/>
+<text x="2264" y="1070.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#111" data-type="card" data-rel="34" data-role="child">N</text>
+</g>
+<g id="legend" data-type="legend">
+<rect x="1880" y="24" width="940" height="196" rx="6" fill="#FBFBFB" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1896" y="48" font-size="14" font-weight="bold" text-anchor="start" fill="#111">Legend (Chen notation)</text>
+<rect x="1896" y="62" width="76" height="24" fill="#F3F3F3" stroke="#555" stroke-width="1.4"/>
+<text x="1934" y="78.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">Entity</text>
+<text x="1984" y="78.5" font-size="12" text-anchor="start" fill="#111">Entity (table) — rectangle</text>
+<polygon points="1896,106 1934,92 1972,106 1934,120" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="1934" y="110" font-size="10.5" text-anchor="middle" fill="#111">verb</text>
+<text x="1984" y="110.5" font-size="12" text-anchor="start" fill="#111">Relationship — one diamond per FK</text>
+<ellipse cx="1934" cy="136" rx="38" ry="12" fill="#fff" stroke="#666" stroke-width="1.1"/>
+<text x="1934" y="140" font-size="10.5" text-anchor="middle" fill="#111">attribute</text>
+<text x="1984" y="140.5" font-size="12" text-anchor="start" fill="#111">Attribute — oval</text>
+<ellipse cx="1934" cy="166" rx="38" ry="12" fill="#fff" stroke="#666" stroke-width="1.1"/>
+<text x="1934" y="170" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111">id</text>
+<line x1="1928.4" y1="172.5" x2="1939.6" y2="172.5" stroke="#111" stroke-width="1"/>
+<text x="1984" y="170.5" font-size="12" text-anchor="start" fill="#111">Primary-key attribute (underlined)</text>
+<line x1="1934" y1="184" x2="1934" y2="208" stroke="#2B2B2B" stroke-width="1.4"/>
+<path d="M1896,196 L1929,196 A5,5.5 0 0 1 1939,196 L1972,196" fill="none" stroke="#2B2B2B" stroke-width="1.4"/>
+<text x="1984" y="200.5" font-size="12" text-anchor="start" fill="#111">Line hop = crossing, not a junction</text>
+<line x1="2232" y1="72" x2="2302" y2="72" stroke="#2B2B2B" stroke-width="1.4"/>
+<rect x="2302" y="62" width="14" height="20" fill="#F3F3F3" stroke="#555" stroke-width="1.2"/>
+<text x="2285" y="67" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">1</text>
+<text x="2328" y="76.5" font-size="11.5" text-anchor="start" fill="#111">exactly one (minimum 1, maximum 1)</text>
+<line x1="2232" y1="100" x2="2302" y2="100" stroke="#2B2B2B" stroke-width="1.4"/>
+<rect x="2302" y="90" width="14" height="20" fill="#F3F3F3" stroke="#555" stroke-width="1.2"/>
+<circle cx="2295" cy="100" r="4.2" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="2285" y="95" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">1</text>
+<text x="2328" y="104.5" font-size="11.5" text-anchor="start" fill="#111">zero or one (minimum 0, maximum 1)</text>
+<line x1="2232" y1="128" x2="2302" y2="128" stroke="#2B2B2B" stroke-width="1.4"/>
+<rect x="2302" y="118" width="14" height="20" fill="#F3F3F3" stroke="#555" stroke-width="1.2"/>
+<circle cx="2295" cy="128" r="4.2" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"/>
+<text x="2285" y="123" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">N</text>
+<text x="2328" y="132.5" font-size="11.5" text-anchor="start" fill="#111">zero or many (minimum 0, maximum N)</text>
+<text x="2232" y="158" font-size="10.5" font-style="italic" text-anchor="start" fill="#333">The 1 / N beside an entity counts that entity for one</text>
+<text x="2232" y="173" font-size="10.5" font-style="italic" text-anchor="start" fill="#333">occurrence at the other end of the diamond.</text>
+<text x="2232" y="188" font-size="10.5" font-style="italic" text-anchor="start" fill="#333">Hollow circle = minimum 0; no circle = minimum 1.</text>
+<text x="2232" y="203" font-size="10.5" font-style="italic" text-anchor="start" fill="#333">Schema-level FK constraints only.</text>
+<text x="2602" y="48" font-size="12" font-weight="bold" text-anchor="start" fill="#111">Business domain (fill)</text>
+<rect x="2602" y="63" width="22" height="13" fill="#E6EEF9" stroke="#46689C" stroke-width="1.2"/>
+<text x="2634" y="74" font-size="11.5" text-anchor="start" fill="#111">Identity &amp; access</text>
+<rect x="2602" y="85" width="22" height="13" fill="#EEE8F7" stroke="#6E54A0" stroke-width="1.2"/>
+<text x="2634" y="96" font-size="11.5" text-anchor="start" fill="#111">Organisation &amp; staff</text>
+<rect x="2602" y="107" width="22" height="13" fill="#FCF1DE" stroke="#A87A22" stroke-width="1.2"/>
+<text x="2634" y="118" font-size="11.5" text-anchor="start" fill="#111">Customers &amp; rentals</text>
+<rect x="2602" y="129" width="22" height="13" fill="#E1F2F2" stroke="#2D7E80" stroke-width="1.2"/>
+<text x="2634" y="140" font-size="11.5" text-anchor="start" fill="#111">Drivers &amp; incidents</text>
+<rect x="2602" y="151" width="22" height="13" fill="#F7E9E6" stroke="#9C5546" stroke-width="1.2"/>
+<text x="2634" y="162" font-size="11.5" text-anchor="start" fill="#111">Fleet &amp; maintenance</text>
+</g>
+</svg>
