@@ -24,6 +24,7 @@ const navItems = [
                                     { href: '/refunds',             label: 'Ledger & Refunds',      icon: WalletCards     },
                                     { href: '/expenses',            label: 'Expenses',             icon: Receipt         }] },
   { section: 'PEOPLE',     items: [{ href: '/customers',           label: 'Customers',            icon: Users           },
+                                    { href: '/customers/verifications', label: 'Customer Verification', icon: UserCheck     },
                                     { href: '/employees',           label: 'Employees',            icon: UserCog         }] },
   { section: 'ADMIN',      items: [{ href: '/roles',               label: 'Roles & Permissions',  icon: Shield          },
                                     { href: '/branches',            label: 'Branches',             icon: Building2       }] },
